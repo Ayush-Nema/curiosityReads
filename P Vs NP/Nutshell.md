@@ -2,7 +2,7 @@
 - Nikesh Arora PaloAlto: https://x.com/nikesharora/status/2128295280009470260
 - Elon Musk: https://x.com/elonmusk/status/2128358091607642482
 - Anthropic: https://x.com/AnthropicAI/status/2128328091781226844
-- Elon Musk: https://x.com/sundarpichai/status/2128331825252823318
+- Sundar Pichai: https://x.com/sundarpichai/status/2128331825252823318
 - Matthew Prince Cloudflare: https://x.com/eastdakota/status/2128329678633287903
 	- https://officechai.com/ai/there-are-things-worse-than-cracking-rsa-2048-dont-underestimate-us-government-guidance-to-move-to-post-quantum-cryptography-cloudflare-ceo-matthew-prince/?utm_source=chatgpt.com
 - CISA (America's Cyber Defense Agency): https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities 
@@ -44,4 +44,5 @@ Hook question: How our present day cybersecurity depends on the unsolved mathema
 		- The topic should link together
 	- Instead of making traditional presentation, I am planning to make awesome animated HTML using GSAP
 	- Do not start making code changes now.
+		- whenever you start writing code create a directory within  `P vs NP` and call it presentation. Also add how to use the codebase. Keep it simple and refrain from overengineering. 
 	- Take help from `Topic merger.md` file for more details and clarity

@@ -22,6 +22,20 @@
             }
           },
           {
+            "id": "97a1ebe356f18a76",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "P Vs NP/Presentation flow.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Presentation flow"
+            }
+          },
+          {
             "id": "8fdd5b20ab2a0cdd",
             "type": "leaf",
             "state": {
@@ -206,18 +220,28 @@
   "active": "8e1cd95e2d0a2990",
   "lastOpenFiles": [
     "P Vs NP/Topic merger.md",
+    "P Vs NP/presentation/index.html",
+    "P Vs NP/Presentation flow.md",
+    "P Vs NP/presentation/README.md",
+    "P Vs NP/presentation/js/slides.js",
+    "P Vs NP/presentation/js/deck.js",
+    "P Vs NP/presentation/js/background.js",
+    "P Vs NP/presentation/style.css",
+    "P Vs NP/presentation/vendor/gsap.min.js",
+    "P Vs NP/presentation/vendor",
+    "P Vs NP/presentation/js",
+    "P Vs NP/presentation",
     "P Vs NP/Nutshell.md",
+    "P Vs NP/images/Elon Musk.png",
+    "P Vs NP/images/Sundar Pichai.png",
     "P Vs NP/Understanding.md",
     "P Vs NP/images/Matthew Prince statement.png",
     "P Vs NP/images/Matthew Prince Cloudfare.png",
-    "P Vs NP/images/Sundar Pichai.png",
     "P Vs NP/images/Anthropic.png",
-    "P Vs NP/images/Elon Musk.png",
     "P Vs NP/images/Nikesh Arora PaloAlto.png",
     "P Vs NP/images",
     "Asynchronous programming/Understanding Coroutines & Tasks in Depth in Python.md",
     "Asynchronous programming/Questions.md",
-    "P Vs NP",
     "Asynchronous programming/asyncio - RealPython article.md",
     "Supercharge your ZSH terminal.md",
     "Asynchronous programming/Coroutine.md",
@@ -226,11 +250,7 @@
     "Asynchronous programming/imgs/img-10.png",
     "Asynchronous programming/imgs/img-9.png",
     "Asynchronous programming/imgs/img-8.png",
-    "Asynchronous programming/imgs",
-    "Asynchronous programming",
     "Tmux/Script.md",
-    "2023-07-24.md",
-    "Tmux/imgs",
-    "Tmux"
+    "2023-07-24.md"
   ]
 }

@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P vs NP — and its repercussions on our daily life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+<div id="hud"><span id="act-label"></span><span id="counter"></span></div>
+<div id="progress"><div id="progress-bar"></div></div>
+<div id="notes-panel" hidden></div>
+
+<!--
+  HOW SLIDES WORK (see README.md)
+  - Each <section class="slide" data-id="..."> is one slide. data-id links it to its animation in js/slides.js.
+  - data-act = label shown top-left (and sets the background glow color).
+  - Any element with data-step="N" stays hidden until the Nth press of →. Optional data-anim: up | left | right | pop | fade.
+  - <aside class="notes"> = speaker notes (press S).
+-->
+<main id="deck">
+
+<!-- ═════════════════════════ COLD OPEN ═════════════════════════ -->
+
+<section class="slide" data-id="title" data-act="">
+  <div class="center">
+    <div class="kicker">Tech Forum · December 2026</div>
+    <h1 class="mega"><span class="c-cyan">P</span> <span class="vs">vs</span> <span class="c-mag">NP</span></h1>
+    <p class="subtitle">and its repercussions on our daily life</p>
+    <p class="hint">press → to begin</p>
+  </div>
+  <aside class="notes">Welcome. Don't explain anything yet. Let the "vs / = / ≠" glitch run for a few seconds.</aside>
+</section>
+
+<section class="slide" data-id="padlock" data-act="Cold open">
+  <div class="center">
+    <div class="url"><span class="url-lock">🔒</span> https://<b>yourbank.com</b></div>
+    <svg class="lock" viewBox="0 0 200 240" width="250" aria-hidden="true">
+      <path class="shackle" d="M55 110 V72 a45 45 0 0 1 90 0 V110" fill="none" stroke="#4de2ff" stroke-width="18" stroke-linecap="round"/>
+      <rect class="lock-body" x="25" y="105" width="150" height="125" rx="20" fill="#0b1830" stroke="#4de2ff" stroke-width="6"/>
+      <circle cx="100" cy="155" r="14" fill="#4de2ff"/>
+      <rect x="94" y="160" width="12" height="32" rx="5" fill="#4de2ff"/>
+      <path class="crack" d="M100 107 L86 135 L112 158 L90 186 L108 228" fill="none" stroke="#ff4d4d" stroke-width="5" stroke-linejoin="round"/>
+    </svg>
+    <p class="lead" data-step="1">How many times did you trust this little icon today?</p>
+    <p class="chips" data-step="2" data-anim="fade"><span>your salary</span><span>your messages</span><span>your medical records</span><span>your passwords</span></p>
+    <p class="lead c-red" data-step="3" data-anim="pop">What if it stopped meaning anything tomorrow?</p>
+  </div>
+  <aside class="notes">Ask the room. Step 3 cracks the lock, so pause after it.</aside>
+</section>
+
+<section class="slide" data-id="prince" data-act="Cold open">
+  <div class="split">
+    <img class="shot" src="../images/Matthew%20Prince%20statement.png" alt="Reply on X: so y'all did crack RSA 2048? Matthew Prince: There are things worse than that.">
+    <div class="split-text">
+      <div class="kicker">X · December 3, 2026</div>
+      <p class="quote-small">“so y'all did crack RSA 2048?”</p>
+      <p class="quote-big" data-step="1" data-anim="up">“There are things <span class="c-red">worse</span> than that.”</p>
+      <p class="byline" data-step="1" data-anim="fade">Matthew Prince, CEO of Cloudflare</p>
+    </div>
+  </div>
+  <aside class="notes">Let the quote land. Don't explain RSA yet; that's Act III.</aside>
+</section>
+
+<section class="slide" data-id="hook" data-act="Cold open">
+  <div class="center">
+    <p class="statement">Our cybersecurity rests on <span class="c-cyan">math problems nobody has solved.</span></p>
+    <p class="statement big-q" data-step="1" data-anim="pop">What happens if <span class="c-mag glow">AI</span> solves them tomorrow?</p>
+  </div>
+  <aside class="notes">This is the hook question. Everything after this answers it.</aside>
+</section>
+
+<!-- ═════════════════════════ ACT I ═════════════════════════ -->
+
+<section class="slide act-slide" data-id="act" data-act="Act I · AI is doing math now">
+  <div class="center">
+    <div class="act-num">I</div>
+    <div class="act-line"></div>
+    <h2>AI is doing math now</h2>
+    <p class="act-q">How fast is AI moving in mathematics?</p>
+  </div>
+</section>
+
+<section class="slide" data-id="timeline" data-act="Act I · AI is doing math now">
+  <h2 class="title">Machines &amp; mathematics: the gaps are collapsing</h2>
+  <div class="tl">
+    <div class="tl-line"></div>
+    <div class="tl-tick" style="left:0%">1970</div>
+    <div class="tl-tick" style="left:52.6%">2000</div>
+    <div class="tl-pt up" style="left:10.5%" data-step="1" data-anim="pop"><b>1976</b><span>Four Color Theorem: first major computer-assisted proof</span></div>
+    <div class="tl-gap" style="left:28%" data-step="2" data-anim="fade">← 20 years →</div>
+    <div class="tl-pt down" style="left:45.6%" data-step="2" data-anim="pop"><b>1996</b><span>Robbins conjecture: proved by an automated prover (EQP)</span></div>
+    <div class="tl-gap" style="left:71%" data-step="3" data-anim="fade">← 28 years →</div>
+    <div class="tl-pt up hot end" style="left:97%" data-step="3" data-anim="pop"><b>2024 → 2026</b><span>…then everything happens at once</span></div>
+  </div>
+  <div class="zoom" data-step="4" data-anim="up">
+    <div class="zoom-label">zooming into the last 30 months</div>
+    <div class="zoom-line"></div>
+    <div class="zpt" style="left:18%"><b>Jul 2024</b><span>AlphaProof: IMO silver-medal level</span></div>
+    <div class="zgap" style="left:35%">12 mo</div>
+    <div class="zpt" style="left:52%"><b>Jul 2025</b><span>AI reaches IMO gold-medal level</span></div>
+    <div class="zgap" style="left:62%">~10 mo</div>
+    <div class="zpt" style="left:72%"><b>2026</b><span>Open Erdős problems solved with AI</span></div>
+    <div class="zgap" style="left:85%">~6 mo</div>
+    <div class="zpt hot end" style="left:96%"><b>Nov 20, 2026</b><span>Claimed proof of the Riemann Hypothesis</span></div>
+  </div>
+  <div class="callout" data-step="5" data-anim="pop">decades → <span class="c-mag">months</span></div>
+  <aside class="notes">This is a milestone timeline, not a count curve. No reliable "problems solved per decade" dataset exists. The gaps shrink from decades to months.</aside>
+</section>
+
+<section class="slide" data-id="primes" data-act="Act I · AI is doing math now">
+  <div class="split">
+    <div class="prime-grid"></div>
+    <div class="split-text">
+      <div class="kicker">Riemann Hypothesis · 1859</div>
+      <h2 class="title">Where are the primes?</h2>
+      <p class="body">Primes look random: no simple rule says where the next one appears.</p>
+      <p class="formula" data-step="1">ζ(s) = 1 + <sup>1</sup>⁄<sub>2<sup>s</sup></sub> + <sup>1</sup>⁄<sub>3<sup>s</sup></sub> + <sup>1</sup>⁄<sub>4<sup>s</sup></sub> + …</p>
+      <p class="body" data-step="1">Riemann's claim: all the "interesting" zeros of this function lie on one line, <b class="c-cyan">Re(s) = ½</b>. If true, the primes follow a hidden order.</p>
+      <p class="badge-row" data-step="2" data-anim="pop"><span class="badge amber">$1,000,000 Clay Millennium Prize</span><span class="badge">open for 167 years</span></p>
+    </div>
+  </div>
+  <aside class="notes">Keep it to one sentence: RH is about how the primes are distributed. Primes are the raw material of RSA, which we'll see in Act III.</aside>
+</section>
+
+<section class="slide" data-id="rhclaim" data-act="Act I · AI is doing math now">
+  <div class="center">
+    <div class="kicker">November 20, 2026</div>
+    <div class="counter-big"><span class="count">0</span></div>
+    <p class="lead">Lean 4 files: a machine-checkable proof of the Riemann Hypothesis,<br>claimed by mathematician Levent Alpöge and <span class="c-mag">developed with Claude</span></p>
+    <p class="badge-row">
+      <span class="badge green">Lean code: certified (reported)</span>
+      <span class="badge amber pulse">Mathematical review: in progress</span>
+    </p>
+    <div class="seed" data-step="1" data-anim="up">
+      🌱 Even if it holds, RH tells us <b>where primes are</b>,<br>not <b>how to split N = p × q</b>. Remember this for later.
+    </div>
+  </div>
+  <aside class="notes">Say "claimed" out loud. Re-check the status the day before. The seed pays off in Act V.</aside>
+</section>
+
+<!-- ═════════════════════════ ACT II ═════════════════════════ -->
+
+<section class="slide act-slide" data-id="act" data-act="Act II · The alarm bells">
+  <div class="center">
+    <div class="act-num">II</div>
+    <div class="act-line"></div>
+    <h2>The alarm bells</h2>
+    <p class="act-q">Why are governments and CEOs suddenly urgent?</p>
+  </div>
+</section>
+
+<section class="slide" data-id="statement" data-act="Act II · The alarm bells">
+  <div class="kicker">December 2, 2026 · Joint statement</div>
+  <div class="agencies"><span>ONCD</span><span>NSA</span><span>CISA</span></div>
+  <ul class="bullets big">
+    <li data-step="1">Frontier <b class="c-mag">"Super Intelligence"</b> models have solved previously unsolved math problems</li>
+    <li data-step="2">Some disclosed discoveries <b class="c-red">affect the security of cryptography in use today</b></li>
+    <li data-step="3">Not <q>an immediate and widespread threat</q>…</li>
+    <li data-step="4">…but we must <q class="c-amber">expeditiously upgrade</q> our digital infrastructure</li>
+  </ul>
+  <aside class="notes">Source: cisa.gov joint statement, Dec 2, 2026. Lines 1–2 are paraphrased; lines 3–4 contain direct quotes. The statement sets no new deadline.</aside>
+</section>
+
+<section class="slide" data-id="deadline" data-act="Act II · The alarm bells">
+  <h2 class="title">The deadline just moved</h2>
+  <div class="axis">
+    <div class="axis-line"></div>
+    <div class="axis-ticks"></div>
+    <div class="marker m-main"><div class="m-dot"></div><div class="m-label">Old target ≈ 2035</div></div>
+    <div class="marker m-sig"><div class="m-dot"></div><div class="m-label">Dec 31, 2031<br>PQ signatures</div></div>
+    <div class="marker m-now"><div class="m-dot"></div><div class="m-label">NOW<br><small>Dec 2026: "further accelerated"</small></div></div>
+  </div>
+  <p class="foot" data-step="2" data-anim="fade">Executive Order 14412, <i>Securing the Nation Against Advanced Cryptographic Attacks</i>, signed June 22, 2026</p>
+  <aside class="notes">Press 1: old ~2035 target. Press 2: EO 14412 moves it to 2030 (key exchange) and 2031 (signatures). Press 3: December's acceleration. The EO is from June, not this week.</aside>
+</section>
+
+<section class="slide" data-id="wall" data-act="Act II · The alarm bells">
+  <div class="wall">
+    <img src="../images/Anthropic.png" alt="Anthropic: joint statement on transition to post-quantum cryptography">
+    <img src="../images/Elon%20Musk.png" alt="Elon Musk: Very important to upgrade your cryptography">
+    <img src="../images/Matthew%20Prince%20Cloudfare.png" alt="Matthew Prince: Do not ignore this">
+    <img src="../images/Sundar%20Pichai.png" alt="Sundar Pichai: industry coming together">
+    <img src="../images/Nikesh%20Arora%20PaloAlto.png" alt="Nikesh Arora: That didn't take long">
+  </div>
+  <div class="wall-quote" data-step="1" data-anim="pop">
+    <p>“…urgent to move encrypted systems to post&#8209;quantum<br>(maybe more appropriately called <span class="c-mag glow">post-AI</span>) standards.”</p>
+    <span>Matthew Prince, Cloudflare</span>
+  </div>
+  <aside class="notes">Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle signed the joint statement (SpaceX too, in Cloudflare's version). Press → for "post-AI", the bridge to the rest of the talk.</aside>
+</section>
+
+<!-- ═════════════════════════ ACT III ═════════════════════════ -->
+
+<section class="slide act-slide" data-id="act" data-act="Act III · The lock: RSA">
+  <div class="center">
+    <div class="act-num">III</div>
+    <div class="act-line"></div>
+    <h2>The lock</h2>
+    <p class="act-q">What math actually protects us today?</p>
+  </div>
+</section>
+
+<section class="slide" data-id="everywhere" data-act="Act III · The lock: RSA">
+  <h2 class="title">Public-key crypto is everywhere</h2>
+  <div class="orbit-wrap">
+    <div class="orbit-core">RSA<br><small>&amp; ECC</small></div>
+    <div class="orbit"></div>
+  </div>
+  <aside class="notes">Every 🔒 on the web, banking and UPI, code signing for every software update, SSH, VPNs, messaging apps, e-passports.</aside>
+</section>
+
+<section class="slide" data-id="trapdoor" data-act="Act III · The lock: RSA">
+  <h2 class="title">The trapdoor: easy one way, hard the other</h2>
+  <div class="duo">
+    <div class="card">
+      <div class="kicker c-green">Easy →</div>
+      <p class="eq">17 × 23 <span class="eq-res">= 391</span></p>
+      <p class="dim">1 multiplication · instant</p>
+    </div>
+    <div class="card">
+      <div class="kicker c-red">← Hard</div>
+      <p class="eq">391 = <span class="slot q1">?</span> × <span class="slot q2">?</span></p>
+      <div class="tries"></div>
+      <p class="dim tries-count">&nbsp;</p>
+    </div>
+  </div>
+  <div class="card wide" data-step="1" data-anim="up">
+    <p class="eq small">1,000,003 × 1,000,033 = <span class="c-cyan">1,000,036,000,099</span></p>
+    <p class="dim">Easy to multiply. Now try factoring it in your head.</p>
+  </div>
+  <p class="foot" data-step="2" data-anim="fade">Real RSA numbers have <b class="c-mag">617 digits</b>.</p>
+  <aside class="notes">This is a "trapdoor one-way function": easy forward, believed hard backward, unless you know the secret.</aside>
+</section>
+
+<section class="slide" data-id="toyrsa" data-act="Act III · The lock: RSA">
+  <h2 class="title">Build RSA live</h2>
+  <div class="keys">
+    <div class="key secret"><span>secret primes</span><b>p = 61 · q = 53</b></div>
+    <div class="key public"><span>public key (e, n), share with everyone</span><b>(17, 3233)</b></div>
+    <div class="key private"><span>private key (d, n), keep secret</span><b>(2753, 3233)</b></div>
+  </div>
+  <div class="rsa-flow">
+    <div class="rsa-box">
+      <span>message m</span>
+      <input class="rsa-input mono" type="number" min="0" max="3232" value="65">
+    </div>
+    <div class="rsa-op"><code>m<sup>17</sup> mod 3233</code><div class="arrow"></div></div>
+    <div class="rsa-box locked"><span>ciphertext c</span><b class="rsa-c mono">—</b></div>
+    <div class="rsa-op"><code>c<sup>2753</sup> mod 3233</code><div class="arrow"></div></div>
+    <div class="rsa-box"><span>decrypted</span><b class="rsa-m mono">—</b></div>
+  </div>
+  <button class="btn rsa-go">Encrypt → Decrypt</button>
+  <p class="foot dim">Textbook RSA for teaching. Real RSA adds padding and uses enormous keys.</p>
+  <aside class="notes">Ask someone in the audience for a number from 0 to 3232, type it in, press the button. Clock analogy: mod wraps around like a clock.</aside>
+</section>
+
+<section class="slide" data-id="weaklink" data-act="Act III · The lock: RSA">
+  <h2 class="title">The weak link</h2>
+  <div class="chain">
+    <div class="link" data-step="1" data-anim="left"><span>public</span><b>n = 3233</b></div>
+    <div class="link" data-step="2" data-anim="left"><span>factor it</span><b>61 × 53</b></div>
+    <div class="link" data-step="3" data-anim="left"><span>φ(n) = 60 × 52</span><b>3120</b></div>
+    <div class="link" data-step="4" data-anim="left"><span>d = 17⁻¹ mod 3120</span><b>2753</b></div>
+    <div class="link bad" data-step="5" data-anim="pop"><span>private key</span><b>🔓 recovered</b></div>
+  </div>
+  <p class="statement small" data-step="6" data-anim="up">All of RSA's security = <span class="c-mag">"factoring n is hard."</span></p>
+  <aside class="notes">Once you have p and q, everything else is high-school arithmetic.</aside>
+</section>
+
+<section class="slide" data-id="bigkey" data-act="Act III · The lock: RSA">
+  <div class="kicker">A real RSA-2048 public modulus (generated for this talk)</div>
+  <div class="digits mono"></div>
+  <p class="digit-count"><span class="dc">0</span> digits</p>
+  <div class="bars" data-step="1" data-anim="fade">
+    <p class="dim">Same ~128-bit security level:</p>
+    <div class="bar-row"><span>RSA</span><div class="bar"><div class="bar-fill mag" style="width:100%"></div></div><b>3072 bits</b><em>factoring</em></div>
+    <div class="bar-row"><span>ECC</span><div class="bar"><div class="bar-fill cyan" style="width:8.3%"></div></div><b>256 bits</b><em>elliptic-curve discrete log</em></div>
+  </div>
+  <aside class="notes">ECC (elliptic curves) does the same job with much smaller keys, which is why phones and WhatsApp use it. Different hard problem, same idea. Shor's algorithm breaks both.</aside>
+</section>
+
+<section class="slide" data-id="hybrid" data-act="Act III · The lock: RSA">
+  <h2 class="title">How your photo actually travels</h2>
+  <div class="hyb">
+    <div class="h-node" data-step="1" data-anim="pop">🖼️<span>your photo</span></div>
+    <div class="h-node" data-step="1" data-anim="pop">🔑<span>random AES key</span></div>
+    <div class="h-arrow" data-step="2" data-anim="fade">AES encrypt<br><small>fast, any size</small></div>
+    <div class="h-node" data-step="2" data-anim="pop">🧱<span>scrambled photo</span></div>
+    <div class="h-arrow" data-step="3" data-anim="fade">RSA / ECC<br><small>slow, tiny data</small></div>
+    <div class="h-node" data-step="3" data-anim="pop">✉️<span>locked AES key</span></div>
+  </div>
+  <p class="statement small" data-step="4" data-anim="up">Break RSA/ECC → steal the AES key → read <span class="c-red">everything</span>.</p>
+  <aside class="notes">Public-key math only carries a small key. AES does the heavy lifting. But the key exchange is the single point of failure.</aside>
+</section>
+
+<!-- ═════════════════════════ ACT IV ═════════════════════════ -->
+
+<section class="slide act-slide" data-id="act" data-act="Act IV · P vs NP">
+  <div class="center">
+    <div class="act-num">IV</div>
+    <div class="act-line"></div>
+    <h2>Why the lock holds</h2>
+    <p class="act-q">Why is that math hard, and could it stop being hard?</p>
+  </div>
+</section>
+
+<section class="slide" data-id="findcheck" data-act="Act IV · P vs NP">
+  <div class="split">
+    <div class="sudoku"></div>
+    <div class="split-text">
+      <h2 class="title">Finding vs checking</h2>
+      <p class="body" data-step="1"><b class="c-green">Checking</b> a filled Sudoku: a few milliseconds.</p>
+      <p class="body" data-step="2"><b class="c-red">Finding</b> the solution: search through a space that explodes as the grid grows.</p>
+      <p class="body" data-step="3">Same with RSA: <b class="c-green">checking</b> 61 × 53 = 3233 is trivial. <b class="c-red">Finding</b> 61 and 53 is not.</p>
+    </div>
+  </div>
+  <aside class="notes">Optional extra example: subset sum. "Do some of these 100 numbers add to exactly 10,000?" Hard to find, instant to check.</aside>
+</section>
+
+<section class="slide" data-id="pnp" data-act="Act IV · P vs NP">
+  <div class="duo">
+    <div class="card tall">
+      <div class="class-name c-green">P</div>
+      <p class="body">Problems a computer can <b>solve</b> quickly</p>
+      <p class="dim">sorting · shortest route on a map · "is this number prime?"</p>
+    </div>
+    <div class="card tall">
+      <div class="class-name c-cyan">NP</div>
+      <p class="body">Problems where an answer can be <b>checked</b> quickly</p>
+      <p class="dim">Sudoku · scheduling · factoring</p>
+    </div>
+  </div>
+  <div class="the-q" data-step="1" data-anim="pop">
+    <p>If an answer is easy to <span class="c-cyan">check</span>, is it always easy to <span class="c-green">find</span>?</p>
+    <div class="pnp-eq">P <span class="c-mag">=</span> NP <span class="c-mag">?</span></div>
+    <p class="badge-row"><span class="badge">open since 1971</span><span class="badge amber">$1,000,000 Clay prize</span></p>
+  </div>
+  <aside class="notes">"Quickly" means polynomial time: the work grows like n², n³…, not 2ⁿ.</aside>
+</section>
+
+<section class="slide" data-id="complexity" data-act="Act IV · P vs NP">
+  <h2 class="title">Feel the explosion: <span class="c-cyan n-out">10</span> cities</h2>
+  <div class="cx-layout">
+    <div class="card tsp">
+      <div class="kicker">The Traveling Salesman Problem</div>
+      <p class="tsp-desc">A delivery van must visit <b>every city once</b> and return home 🏠. Which route is the <b class="c-green">shortest</b>?</p>
+      <svg class="tsp-map" viewBox="0 0 400 260" aria-hidden="true">
+        <polyline class="tsp-best" points=""/>
+        <polyline class="tsp-cur" points=""/>
+        <g class="tsp-cities"></g>
+      </svg>
+      <p class="tsp-legend"><span class="c-amber">━ trying</span><span class="c-green">━ best so far</span></p>
+      <p class="tsp-count mono">&nbsp;</p>
+      <p class="tsp-note">Brute force must check every route, and each new city multiplies the count.</p>
+    </div>
+    <div class="cx-main">
+  <input class="slider" type="range" min="4" max="60" value="10">
+  <div class="cx-rows">
+    <div class="cx-row" data-k="poly"><span class="cx-name">n²<small>polynomial</small></span><div class="bar"><div class="bar-fill green"></div></div><div class="cx-out"><b class="cx-v">—</b><em class="cx-t">—</em></div></div>
+    <div class="cx-row" data-k="exp"><span class="cx-name">2ⁿ<small>exponential</small></span><div class="bar"><div class="bar-fill amber"></div></div><div class="cx-out"><b class="cx-v">—</b><em class="cx-t">—</em></div></div>
+    <div class="cx-row" data-k="fact"><span class="cx-name">(n−1)!/2<small>all routes</small></span><div class="bar"><div class="bar-fill mag"></div></div><div class="cx-out"><b class="cx-v">—</b><em class="cx-t">—</em></div></div>
+  </div>
+  <button class="btn ghost faster">⚡ Use a 1000× faster computer</button>
+    </div>
+  </div>
+  <p class="foot dim">Steps at 1 billion per second. Brute-force illustration: real route solvers are smarter, but none is known to run in polynomial time.</p>
+  <aside class="notes">TSP: visit every city once, return home, shortest total distance. The map on the left keeps trying random routes, the way brute force would. Drag to 20, then 25, then 60. Turn on 1000× faster: it barely helps. Faster hardware doesn't save you; only a better algorithm would.</aside>
+</section>
+
+<section class="slide" data-id="euler" data-act="Act IV · P vs NP">
+  <h2 class="title euler-title">The map of hard problems</h2>
+  <svg class="euler" viewBox="0 0 1300 640">
+    <defs><clipPath id="clipNP"><circle cx="520" cy="330" r="270"/></clipPath></defs>
+    <g data-step="3" data-anim="fade">
+      <circle class="e-hard" cx="900" cy="330" r="300"/>
+      <text x="1060" y="160" class="e-lab mag">NP-hard</text>
+      <text x="1060" y="195" class="e-ex">TSP: the best route</text>
+      <text x="1060" y="225" class="e-ex">Halting problem</text>
+    </g>
+    <g data-step="2" data-anim="fade">
+      <circle class="e-np" cx="520" cy="330" r="270"/>
+      <text x="520" y="100" class="e-lab cyan" text-anchor="middle">NP</text>
+    </g>
+    <g data-step="3" data-anim="fade">
+      <circle class="e-npc" cx="900" cy="330" r="300" clip-path="url(#clipNP)"/>
+      <text x="700" y="300" class="e-lab amber small" text-anchor="middle">NP-complete</text>
+      <text x="700" y="335" class="e-ex" text-anchor="middle">SAT</text>
+      <text x="700" y="362" class="e-ex" text-anchor="middle">Sudoku</text>
+      <text x="700" y="389" class="e-ex" text-anchor="middle">TSP (yes/no)</text>
+    </g>
+    <g data-step="1" data-anim="fade">
+      <circle class="e-p" cx="400" cy="330" r="120"/>
+      <text x="400" y="315" class="e-lab green p-label" text-anchor="middle">P</text>
+      <text x="400" y="355" class="e-ex" text-anchor="middle">sorting · maps</text>
+      <text x="400" y="382" class="e-ex" text-anchor="middle">primality</text>
+    </g>
+    <g data-step="4" data-anim="fade">
+      <circle class="e-dot" cx="560" cy="200" r="11"/>
+      <text x="580" y="190" class="e-ex strong">Factoring (RSA)</text>
+      <text x="580" y="215" class="e-ex">believed NOT NP-complete</text>
+    </g>
+    <g data-step="5" data-anim="fade">
+      <rect x="20" y="20" width="230" height="96" rx="12" class="e-rh"/>
+      <text x="135" y="58" class="e-ex strong" text-anchor="middle">Riemann Hypothesis</text>
+      <text x="135" y="88" class="e-ex" text-anchor="middle">not on this map</text>
+    </g>
+  </svg>
+  <p class="foot c-mag euler-merge" data-step="6" data-anim="fade">If P = NP, the circles collapse into one.</p>
+  <aside class="notes">NP-complete: the hardest problems in NP. Solve one fast and you solve them all fast. Factoring sits in NP but is probably not NP-complete. That's why quantum computers can break it without saying anything about P vs NP. RH is a different kind of question: about where the primes are, not how fast we can compute.</aside>
+</section>
+
+<!-- ═════════════════════════ ACT V ═════════════════════════ -->
+
+<section class="slide act-slide" data-id="act" data-act="Act V · If AI settles P vs NP">
+  <div class="center">
+    <div class="act-num">V</div>
+    <div class="act-line"></div>
+    <h2>If AI settles P vs NP</h2>
+    <p class="act-q">Now imagine the AI that took on Riemann takes on this one.</p>
+  </div>
+  <aside class="notes">Say clearly: most experts bet P ≠ NP. This is a thought experiment.</aside>
+</section>
+
+<section class="slide" data-id="futures" data-act="Act V · If AI settles P vs NP">
+  <h2 class="title">Two possible futures</h2>
+  <div class="futures">
+    <div class="future bad">
+      <h3>AI proves <span>P = NP</span><small>with a practical algorithm</small></h3>
+      <ul data-step="1" data-anim="left">
+        <li>💥 RSA &amp; ECC fall: factoring becomes easy</li>
+        <li>💥 Post-quantum crypto falls too: it's also in NP</li>
+        <li>💥 Signatures, identity, crypto-wallets can be forged</li>
+      </ul>
+      <h4 data-step="2" data-anim="fade">…but also unlocks</h4>
+      <ul class="good-list" data-step="2" data-anim="left">
+        <li>✨ optimal logistics &amp; scheduling</li>
+        <li>✨ drug &amp; protein design</li>
+        <li>✨ chip verification, automated proofs</li>
+      </ul>
+    </div>
+    <div class="future good">
+      <h3>AI proves <span>P ≠ NP</span><small>what most experts expect</small></h3>
+      <ul data-step="3" data-anim="right">
+        <li>✅ Hard problems really are hard</li>
+        <li>✅ The foundation of cryptography is confirmed (mostly)</li>
+        <li>⚠️ It still doesn't prove <i>factoring specifically</i> is hard</li>
+        <li>🏆 Huge scientific milestone, little changes day to day</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Press 1: what breaks if P = NP. Press 2: what it unlocks. Press 3: the P ≠ NP side. P = NP is the scary outcome, and it's also the one with incredible upside. P ≠ NP is reassuring but not a guarantee for any specific cipher.</aside>
+</section>
+
+<section class="slide" data-id="danger" data-act="Act V · If AI settles P vs NP">
+  <h2 class="title">Danger meter, if P = NP arrives with a fast algorithm</h2>
+  <div class="meters">
+    <div class="meter"><span>Online banking &amp; payments</span><div class="bar"><div class="bar-fill red" style="width:96%"></div></div></div>
+    <div class="meter"><span>HTTPS: every website</span><div class="bar"><div class="bar-fill red" style="width:95%"></div></div></div>
+    <div class="meter"><span>Digital signatures &amp; identity</span><div class="bar"><div class="bar-fill red" style="width:94%"></div></div></div>
+    <div class="meter"><span>Messaging (WhatsApp, Signal…)</span><div class="bar"><div class="bar-fill red" style="width:90%"></div></div></div>
+    <div class="meter"><span>Cryptocurrencies</span><div class="bar"><div class="bar-fill red" style="width:90%"></div></div></div>
+    <div class="meter"><span>Software updates</span><div class="bar"><div class="bar-fill amber" style="width:78%"></div></div></div>
+    <div class="meter"><span>Stored password hashes</span><div class="bar"><div class="bar-fill amber" style="width:70%"></div></div></div>
+    <div class="meter"><span>One-time pads (no hard problem)</span><div class="bar"><div class="bar-fill green" style="width:4%"></div></div></div>
+  </div>
+  <aside class="notes">Illustrative ranking, not a measurement. One-time pads are information-theoretically secure: no hard problem to solve.</aside>
+</section>
+
+<section class="slide" data-id="caveats" data-act="Act V · If AI settles P vs NP">
+  <h2 class="title">Why it might not be the apocalypse</h2>
+  <div class="trio">
+    <div class="card" data-step="1" data-anim="up"><div class="num">1</div><h3>Non-constructive</h3><p>A proof could show a fast algorithm <i>exists</i> without handing it to us.</p></div>
+    <div class="card" data-step="2" data-anim="up"><div class="num">2</div><h3>Polynomial ≠ practical</h3><p>n<sup>100</sup> is "polynomial". With n = 1,000 that's <b class="c-red">10<sup>300</sup></b> steps.</p></div>
+    <div class="card" data-step="3" data-anim="up"><div class="num">3</div><h3>The real question</h3><p>Does a <b class="c-cyan">practical algorithm</b> come with the proof?</p></div>
+  </div>
+  <aside class="notes">"Crypto becomes stale" only if a practical algorithm arrives with the proof.</aside>
+</section>
+
+<section class="slide" data-id="threeq" data-act="Act V · If AI settles P vs NP">
+  <h2 class="title">Three questions, three different impacts</h2>
+  <div class="tbl">
+    <div class="tr th"><span>Question</span><span>What it asks</span><span>If solved, does RSA break?</span></div>
+    <div class="tr" data-step="1" data-anim="left"><span class="c-violet">Riemann Hypothesis</span><span>Where are the primes?</span><span class="c-green">No. Indirect link only 🌱</span></div>
+    <div class="tr" data-step="2" data-anim="left"><span class="c-amber">Factoring</span><span>Can we reverse multiplication?</span><span class="c-red">Yes, directly</span></div>
+    <div class="tr" data-step="3" data-anim="left"><span class="c-cyan">P vs NP</span><span>Is every checkable problem solvable fast?</span><span class="c-red">Yes, if P = NP is practical, <b>and PQC too</b></span></div>
+  </div>
+  <aside class="notes">This pays off the seed from Act I: the RH claim alone doesn't break RSA.</aside>
+</section>
+
+<!-- ═════════════════════════ ACT VI ═════════════════════════ -->
+
+<section class="slide act-slide" data-id="act" data-act="Act VI · Quantum → PQC">
+  <div class="center">
+    <div class="act-num">VI</div>
+    <div class="act-line"></div>
+    <h2>The other road</h2>
+    <p class="act-q">AI isn't the only way to break RSA, and it's why the fix already exists.</p>
+  </div>
+</section>
+
+<section class="slide" data-id="shor" data-act="Act VI · Quantum → PQC">
+  <h2 class="title">Shor's algorithm: factoring = finding a rhythm</h2>
+  <div class="split">
+    <div class="cycle">
+      <div class="cyc-node" style="--a:-90deg">1</div>
+      <div class="cyc-node" style="--a:0deg">2</div>
+      <div class="cyc-node" style="--a:90deg">4</div>
+      <div class="cyc-node" style="--a:180deg">8</div>
+      <div class="cyc-arm"><i></i></div>
+      <div class="cyc-center mono"><span>2<sup>x</sup> mod 15</span></div>
+    </div>
+    <div class="split-text">
+      <div class="seq mono"></div>
+      <p class="body" data-step="1">It repeats every <b class="c-cyan">4</b> steps → period r = 4</p>
+      <p class="body mono small" data-step="2">gcd(2²−1, 15) = <b class="c-green">3</b> · gcd(2²+1, 15) = <b class="c-green">5</b> → 15 = 3×5</p>
+      <p class="body" data-step="3">Quantum computers find rhythms <b class="c-mag">exponentially faster</b>: RSA, ECC and Diffie-Hellman fall.<br><span class="dim">New hardware, not new math. Independent of P vs NP.</span></p>
+    </div>
+  </div>
+  <aside class="notes">No quantum mechanics needed: the quantum computer is a rhythm-detector. Big enough fault-tolerant machines don't exist yet.</aside>
+</section>
+
+<section class="slide" data-id="harvest" data-act="Act VI · Quantum → PQC">
+  <h2 class="title">Harvest now, decrypt later</h2>
+  <div class="trio">
+    <div class="card" data-step="1" data-anim="up"><div class="emoji">📡</div><h3>Today</h3><p>Adversaries record encrypted traffic they can't read… yet.</p></div>
+    <div class="card" data-step="2" data-anim="up"><div class="emoji">🗄️</div><h3>Years later</h3><p>The archive just sits there, waiting.</p></div>
+    <div class="card hot" data-step="3" data-anim="up"><div class="emoji">🔓</div><h3>Q-Day / AI-Day</h3><p>A breakthrough arrives, and old secrets are suddenly readable.</p></div>
+  </div>
+  <p class="statement small" data-step="4" data-anim="fade">Health records, defense data, trade secrets: <span class="c-amber">anything that must stay secret for 10+ years is already at risk.</span></p>
+  <aside class="notes">This is why migration can't wait for the threat to arrive.</aside>
+</section>
+
+<section class="slide" data-id="pqc" data-act="Act VI · Quantum → PQC">
+  <h2 class="title">Post-quantum crypto: new locks, new hard problems</h2>
+  <div class="pqc-grid">
+    <div class="pqc"><b>ML-KEM</b><small>Kyber · FIPS 203</small><span>Key exchange</span><em class="lat">Lattices</em></div>
+    <div class="pqc"><b>ML-DSA</b><small>Dilithium · FIPS 204</small><span>Signatures</span><em class="lat">Lattices</em></div>
+    <div class="pqc"><b>SLH-DSA</b><small>SPHINCS+ · FIPS 205</small><span>Backup signatures</span><em class="hash">Hash functions</em></div>
+    <div class="pqc"><b>FN-DSA</b><small>Falcon · draft FIPS 206</small><span>Compact signatures</span><em class="lat">Lattices</em></div>
+    <div class="pqc"><b>HQC</b><small>selected 2025</small><span>Backup key exchange</span><em class="code">Error-correcting codes</em></div>
+  </div>
+  <p class="foot dim">NIST finalized FIPS 203, 204 and 205 on August 13, 2024.</p>
+  <aside class="notes">ML-KEM is the one that's already in your browser. The others are signatures or backups built on different math.</aside>
+</section>
+
+<section class="slide" data-id="lattice" data-act="Act VI · Quantum → PQC">
+  <canvas class="lat-canvas" width="1420" height="700"></canvas>
+  <div class="lat-caption">
+    <span class="cap cap0">Find the lattice point closest to <b class="c-mag">✚</b></span>
+    <span class="cap cap1">Easy in 2D…</span>
+    <span class="cap cap2">harder in 3D…</span>
+    <span class="cap cap3">now imagine <b class="c-cyan">500 dimensions</b>. No known shortcut, quantum or classical.</span>
+  </div>
+  <aside class="notes">That's the hard problem behind ML-KEM and ML-DSA: closest/shortest vectors in a huge-dimensional lattice.</aside>
+</section>
+
+<section class="slide" data-id="limits" data-act="Act VI · Quantum → PQC">
+  <h2 class="title">How bulletproof is it, honestly?</h2>
+  <div class="trio">
+    <div class="card" data-step="1" data-anim="up"><div class="emoji">🛡️</div><h3>Resists all known attacks</h3><p>Classical and quantum. Lattices have been studied for decades.</p></div>
+    <div class="card" data-step="2" data-anim="up"><div class="emoji">💻</div><h3>But surprises happen</h3><p>SIKE, a PQC finalist, was broken in 2022 by one laptop core in about an hour.</p></div>
+    <div class="card hot" data-step="3" data-anim="up"><div class="emoji">♾️</div><h3>Still in NP</h3><p>If P = NP with a practical algorithm, PQC falls too.</p></div>
+  </div>
+  <p class="body defense" data-step="4" data-anim="fade">The defense: <b class="c-cyan">hybrid</b> (classical + PQC together) and <b class="c-cyan">crypto agility</b> (swap algorithms fast)</p>
+  <p class="statement finale" data-step="5" data-anim="pop">PQC buys <span class="c-cyan">time</span>.<br>P vs NP decides whether time <span class="c-mag">runs out</span>.</p>
+  <aside class="notes">This line ties back to the title. Pause after it.</aside>
+</section>
+
+<!-- ═════════════════════════ CLOSE ═════════════════════════ -->
+
+<section class="slide" data-id="today" data-act="Close">
+  <div class="duo">
+    <div class="card tall">
+      <div class="kicker c-green">Already in your pocket</div>
+      <ul class="bullets">
+        <li><b>Chrome</b>: hybrid ML-KEM key exchange</li>
+        <li><b>Cloudflare</b>: post-quantum TLS</li>
+        <li><b>Signal</b>: PQXDH</li>
+        <li><b>iMessage</b>: PQ3</li>
+      </ul>
+      <p class="dim">You're probably using PQC right now.</p>
+    </div>
+    <div class="card tall" data-step="1" data-anim="right">
+      <div class="kicker c-amber">Your Monday checklist</div>
+      <ul class="bullets check">
+        <li>Keep browsers, OS &amp; libraries updated</li>
+        <li>Engineers: find where you use RSA/ECC</li>
+        <li>Design for crypto agility</li>
+        <li>Treat PQC as a <b>now</b> project, not 2035</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">Updates are how PQC reaches ordinary users. For organizations: crypto inventory first.</aside>
+</section>
+
+<section class="slide" data-id="closing" data-act="Close">
+  <div class="center">
+    <svg class="lock lock-new" viewBox="0 0 200 240" width="200" aria-hidden="true">
+      <defs><clipPath id="bodyClip"><rect x="25" y="105" width="150" height="125" rx="20"/></clipPath></defs>
+      <path class="shackle" d="M55 110 V72 a45 45 0 0 1 90 0 V110" fill="none" stroke="#3dffa2" stroke-width="18" stroke-linecap="round"/>
+      <rect x="25" y="105" width="150" height="125" rx="20" fill="#062419" stroke="#3dffa2" stroke-width="6"/>
+      <g class="lat-dots" clip-path="url(#bodyClip)"></g>
+    </svg>
+    <p class="statement">The most useful property of these problems<br>is that <span class="c-cyan">we can't solve them.</span></p>
+    <p class="statement big-q" data-step="1" data-anim="pop"><span class="c-mag glow">AI</span> is now testing how long that lasts.</p>
+  </div>
+  <aside class="notes">Closing line. Let it sit, then go to Q&amp;A.</aside>
+</section>
+
+<section class="slide" data-id="thanks" data-act="">
+  <div class="center">
+    <h1 class="mega small">Thank you</h1>
+    <p class="subtitle">Questions?</p>
+    <div class="sources">
+      <p><b>Sources</b></p>
+      <p>CISA/NSA/ONCD joint statement (Dec 2, 2026): cisa.gov · Executive Order 14412 (Jun 22, 2026): Federal Register 91 FR 38483</p>
+      <p>Riemann Hypothesis claim (Nov 20, 2026), under review: casrai.org · riemannhypothesisclaude.org · Erdős progress: epoch.ai</p>
+      <p>NIST PQC standards FIPS 203/204/205 (Aug 13, 2024): csrc.nist.gov · Millennium Prize Problems: claymath.org</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="js/background.js"></script>
+<script src="js/slides.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>
