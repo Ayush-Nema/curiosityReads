@@ -206,13 +206,16 @@
   </div>
 </section>
 
-<section class="slide" data-id="everywhere" data-act="Act III · The lock: RSA">
-  <h2 class="title">Public-key crypto is everywhere</h2>
-  <div class="orbit-wrap">
-    <div class="orbit-core">RSA<br><small>&amp; ECC</small></div>
-    <div class="orbit"></div>
+<section class="slide" data-id="day" data-act="Act III · The lock: RSA">
+  <h2 class="title">Your day runs on RSA &amp; ECC</h2>
+  <div class="day-clock mono">06:00</div>
+  <div class="day">
+    <div class="day-line"></div>
+    <div class="day-events"></div>
+    <div class="day-marker"></div>
   </div>
-  <aside class="notes">Every 🔒 on the web, banking and UPI, code signing for every software update, SSH, VPNs, messaging apps, e-passports.</aside>
+  <p class="statement small day-punch" data-step="1" data-anim="pop"><span class="c-cyan">8 moments</span> before bedtime. Every one leans on RSA or ECC.</p>
+  <aside class="notes">Let the clock run through the day, then click for the punchline. In every case the bulk data is protected by AES; RSA/ECC handles the key exchange or the signature, and that's the part that breaks. Remember this day: it comes back in Act V.</aside>
 </section>
 
 <section class="slide" data-id="trapdoor" data-act="Act III · The lock: RSA">
@@ -457,19 +460,16 @@
   <aside class="notes">Press 1: what breaks if P = NP. Press 2: what it unlocks. Press 3: the P ≠ NP side. P = NP is the scary outcome, and it's also the one with incredible upside. P ≠ NP is reassuring but not a guarantee for any specific cipher.</aside>
 </section>
 
-<section class="slide" data-id="danger" data-act="Act V · If AI settles P vs NP">
-  <h2 class="title">Danger meter, if P = NP arrives with a fast algorithm</h2>
-  <div class="meters">
-    <div class="meter"><span>Online banking &amp; payments</span><div class="bar"><div class="bar-fill red" style="width:96%"></div></div></div>
-    <div class="meter"><span>HTTPS: every website</span><div class="bar"><div class="bar-fill red" style="width:95%"></div></div></div>
-    <div class="meter"><span>Digital signatures &amp; identity</span><div class="bar"><div class="bar-fill red" style="width:94%"></div></div></div>
-    <div class="meter"><span>Messaging (WhatsApp, Signal…)</span><div class="bar"><div class="bar-fill red" style="width:90%"></div></div></div>
-    <div class="meter"><span>Cryptocurrencies</span><div class="bar"><div class="bar-fill red" style="width:90%"></div></div></div>
-    <div class="meter"><span>Software updates</span><div class="bar"><div class="bar-fill amber" style="width:78%"></div></div></div>
-    <div class="meter"><span>Stored password hashes</span><div class="bar"><div class="bar-fill amber" style="width:70%"></div></div></div>
-    <div class="meter"><span>One-time pads (no hard problem)</span><div class="bar"><div class="bar-fill green" style="width:4%"></div></div></div>
+<section class="slide" data-id="dayafter" data-act="Act V · If AI settles P vs NP">
+  <h2 class="title">The morning after P = NP <small class="dim">(with a fast algorithm)</small></h2>
+  <div class="day-clock mono">06:00</div>
+  <div class="day">
+    <div class="day-line"></div>
+    <div class="day-events"></div>
+    <div class="day-marker"></div>
   </div>
-  <aside class="notes">Illustrative ranking, not a measurement. One-time pads are information-theoretically secure: no hard problem to solve.</aside>
+  <p class="statement small day-punch" data-step="1" data-anim="pop">Same day. Same apps. <span class="c-red">Nothing looks different, and that's the problem.</span></p>
+  <aside class="notes">The same day from Act III, replayed. Illustrative scenario. Most of this would also happen to RSA/ECC under a large quantum computer, but only P = NP would take post-quantum crypto down too. The streaming card is a deliberate light moment.</aside>
 </section>
 
 <section class="slide" data-id="caveats" data-act="Act V · If AI settles P vs NP">
@@ -532,8 +532,28 @@
     <div class="card" data-step="2" data-anim="up"><div class="emoji">🗄️</div><h3>Years later</h3><p>The archive just sits there, waiting.</p></div>
     <div class="card hot" data-step="3" data-anim="up"><div class="emoji">🔓</div><h3>Q-Day / AI-Day</h3><p>A breakthrough arrives, and old secrets are suddenly readable.</p></div>
   </div>
-  <p class="statement small" data-step="4" data-anim="fade">Health records, defense data, trade secrets: <span class="c-amber">anything that must stay secret for 10+ years is already at risk.</span></p>
-  <aside class="notes">This is why migration can't wait for the threat to arrive.</aside>
+  <aside class="notes">This is why migration can't wait for the threat to arrive. Next slide: how long YOUR secrets need to last.</aside>
+</section>
+
+<section class="slide" data-id="shelf" data-act="Act VI · Quantum → PQC">
+  <h2 class="title">How long must your secrets stay secret?</h2>
+  <div class="shelf-ctl">
+    <span>A break arrives in</span><b class="brk-out c-red mono">10</b><span>years</span>
+    <input class="slider brk" type="range" min="1" max="30" value="10">
+  </div>
+  <div class="shelf">
+    <div class="srow s-head"><span></span><div class="s-axis"></div><span>must stay secret</span><span></span></div>
+    <div class="srow" data-y="0.00001"><span class="s-name">🔢 UPI OTP</span><div class="s-track"><div class="s-bar"><i class="s-safe"></i><i class="s-risk"></i></div></div><b class="s-life">5 min</b><em class="s-status"></em></div>
+    <div class="srow" data-y="10"><span class="s-name">💬 WhatsApp chats</span><div class="s-track"><div class="s-bar"><i class="s-safe"></i><i class="s-risk"></i></div></div><b class="s-life">10 yrs</b><em class="s-status"></em></div>
+    <div class="srow" data-y="10"><span class="s-name">🏦 Bank &amp; ITR records</span><div class="s-track"><div class="s-bar"><i class="s-safe"></i><i class="s-risk"></i></div></div><b class="s-life">10 yrs</b><em class="s-status"></em></div>
+    <div class="srow" data-y="20"><span class="s-name">🏭 Company trade secrets</span><div class="s-track"><div class="s-bar"><i class="s-safe"></i><i class="s-risk"></i></div></div><b class="s-life">20 yrs</b><em class="s-status"></em></div>
+    <div class="srow" data-y="50"><span class="s-name">🩺 Medical records</span><div class="s-track"><div class="s-bar"><i class="s-safe"></i><i class="s-risk"></i></div></div><b class="s-life">lifetime</b><em class="s-status"></em></div>
+    <div class="srow" data-y="60"><span class="s-name">🖐️ Aadhaar biometrics</span><div class="s-track"><div class="s-bar"><i class="s-safe"></i><i class="s-risk"></i></div></div><b class="s-life">forever</b><em class="s-status"></em></div>
+    <div class="brk-line"><span>break</span></div>
+  </div>
+  <p class="foot">Recorded today + must stay secret longer than the time to a break → <b class="c-red">already at risk</b>. <span class="dim">You can't change your fingerprints.</span></p>
+  <p class="foot dim shelf-note">Illustrative lifetimes.</p>
+  <aside class="notes">Drag the slider: 3 years, then 25. This is Mosca's inequality: if (how long data must stay secret) + (how long migration takes) &gt; (time until a break), you're already late. Here migration time is left out to keep it simple, which makes it optimistic.</aside>
 </section>
 
 <section class="slide" data-id="pqc" data-act="Act VI · Quantum → PQC">
@@ -617,12 +637,35 @@
   <div class="center">
     <h1 class="mega small">Thank you</h1>
     <p class="subtitle">Questions?</p>
-    <div class="sources">
-      <p><b>Sources</b></p>
-      <p>CISA/NSA/ONCD joint statement (Dec 2, 2026): cisa.gov · Executive Order 14412 (Jun 22, 2026): Federal Register 91 FR 38483</p>
-      <p>Riemann Hypothesis claim (Nov 20, 2026), under review: casrai.org · riemannhypothesisclaude.org · Erdős progress: epoch.ai</p>
-      <p>NIST PQC standards FIPS 203/204/205 (Aug 13, 2024): csrc.nist.gov · Millennium Prize Problems: claymath.org</p>
-    </div>
+    <details class="sources">
+      <summary>Sources <span>(9)</span></summary>
+      <div class="src-grid">
+      <div class="src-group">
+        <h4>This week's news</h4>
+        <ul>
+          <li><b>Joint statement on recent advances in cryptographic and cybersecurity capabilities</b><span>ONCD, NSA &amp; CISA · Dec 2, 2026</span><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities" target="_blank" rel="noopener">www.cisa.gov</a></li>
+          <li><b>Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks</b><span>Signed Jun 22, 2026 · Federal Register 91 FR 38483 · summary:</span><a href="https://postquantum.com/security-pqc/trump-pqc-executive-order-2030-deadline/" target="_blank" rel="noopener">postquantum.com</a></li>
+          <li><b>Industry joint statement on the transition to post-quantum cryptography</b><span>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle · Dec 3, 2026 · posts on X (screenshots in deck)</span></li>
+        </ul>
+      </div>
+      <div class="src-group">
+        <h4>AI &amp; mathematics</h4>
+        <ul>
+          <li><b>Claimed Lean proof of the Riemann Hypothesis</b><span>Nov 20, 2026 · <i>claim under review; secondary sources</i></span><a href="https://casrai.org/news/anthropic-levent-alpoge-claude-lean-riemann-hypothesis-claim-2026" target="_blank" rel="noopener">casrai.org</a></li>
+          <li><b>Riemann Hypothesis claim: status tracker</b><span>Updated through Nov 2026</span><a href="https://riemannhypothesisclaude.org/" target="_blank" rel="noopener">riemannhypothesisclaude.org</a></li>
+          <li><b>FrontierMath Erdős benchmark</b><span>Epoch AI · 2026</span><a href="https://epoch.ai/latest/announcing-frontiermath-erdos" target="_blank" rel="noopener">epoch.ai</a></li>
+        </ul>
+      </div>
+      <div class="src-group">
+        <h4>Standards &amp; background</h4>
+        <ul>
+          <li><b>NIST Post-Quantum Cryptography: FIPS 203, 204, 205</b><span>Finalized Aug 13, 2024</span><a href="https://csrc.nist.gov/Projects/Post-Quantum-Cryptography" target="_blank" rel="noopener">csrc.nist.gov</a></li>
+          <li><b>Millennium Prize: P vs NP</b><span>Clay Mathematics Institute</span><a href="https://www.claymath.org/millennium/p-vs-np/" target="_blank" rel="noopener">www.claymath.org</a></li>
+          <li><b>Millennium Prize: Riemann Hypothesis</b><span>Clay Mathematics Institute</span><a href="https://www.claymath.org/millennium/riemann-hypothesis/" target="_blank" rel="noopener">www.claymath.org</a></li>
+        </ul>
+      </div>
+      </div>
+    </details>
   </div>
 </section>
 

@@ -110,7 +110,7 @@
   });
 
   // Buttons should not keep focus (Space/Enter would re-click them instead of advancing).
-  deck.addEventListener('click', (e) => { if (e.target.matches('button')) e.target.blur(); });
+  deck.addEventListener('click', (e) => { e.target.closest('button, summary')?.blur(); });
 
   addEventListener('resize', fit);
   fit();

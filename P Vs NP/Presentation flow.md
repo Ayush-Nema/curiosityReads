@@ -3,7 +3,7 @@
 > **Thesis:** AI is cracking math's hardest problems. Our digital security rests on one of them *staying unsolved*.
 
 - **Audience:** mixed technical. Lead with intuition first, then one light equation.
-- **Duration:** ~32 min talk + Q&A (fits the 25–35 min slot)
+- **Duration:** ~33 min talk + Q&A (fits the 25–35 min slot)
 - **Format:** animated HTML deck (GSAP), built later in `presentation/`
 - **Through-line:** **AI → hard math → the lock → why it holds → what if AI breaks it → how we rebuild**
 
@@ -16,12 +16,12 @@
 | 0   | Cold open                                  | 2   | What if your bank's padlock stopped meaning anything tomorrow? | Padlock zoom + Prince reply        |
 | 1   | AI is doing math now                       | 4   | How fast is AI moving in mathematics?                          | Animated milestone timeline        |
 | 2   | The alarm bells (Dec 2–3, 2026)            | 3   | Why are governments and CEOs suddenly urgent?                  | Wall of X posts                    |
-| 3   | The lock: RSA                              | 6   | What math actually protects us today?                          | Toy RSA calculator, RSA-2048 scroll |
+| 3   | The lock: RSA                              | 6   | What math actually protects us today?                          | Day-in-your-life timeline, toy RSA, RSA-2048 scroll |
 | 4   | Why the lock holds: P vs NP                | 7   | Why is that math hard, and could it stop being hard?          | Complexity slider, Euler diagram   |
-| 5   | If AI settles P vs NP                      | 4   | What happens in each outcome? Which fields are hit first?      | Split screen + danger meter        |
-| 6   | The other road + rebuilding (Quantum → PQC) | 4   | Is there a different threat, and what's the fix?               | 2ˣ mod 15 cycle, lattice zoom      |
+| 5   | If AI settles P vs NP                      | 4   | What happens in each outcome? Which fields are hit first?      | Two futures + morning-after replay |
+| 6   | The other road + rebuilding (Quantum → PQC) | 5   | Is there a different threat, and what's the fix?               | 2ˣ mod 15 cycle, shelf-life slider, lattice zoom |
 | 7   | Close                                      | 2   | What does this mean for me on Monday?                          | Callback to the padlock            |
-|     | **Total**                                  | **32** |                                                             |                                    |
+|     | **Total**                                  | **33** |                                                             |                                    |
 
 ---
 
@@ -113,7 +113,7 @@
 **Goal:** Make RSA tangible. Show that its whole security rests on one assumption: *factoring is hard*.
 
 **Beats**
-1. **Where it lives in daily life:** HTTPS (every 🔒), online banking and UPI, software and OS updates (code signing), SSH, VPNs, e-passports, email signing. Icons orbit the padlock.
+1. **A day in your life:** a clock sweeps 07:00 → 23:00 across 8 everyday moments, and each one lights up with the crypto it uses: cloud photo backup (TLS/ECC), WhatsApp (Signal protocol), UPI at the chai stall, Aadhaar e-KYC / DigiLocker (signatures), IRCTC and net-banking (HTTPS), OS update (code signing), card tap (EMV/RSA), streaming (HTTPS + DRM). Punchline: *"8 moments before bedtime. Every one leans on RSA or ECC."* This same day returns in Act 5.
 2. **The trapdoor idea:**
    - Easy direction: 17 × 23 = **391** (instant)
    - Hard direction: 391 = ? × ? (try it)
@@ -198,10 +198,17 @@
    | Blockchain signatures, digital identity and code signing can be forged | Nuance: it doesn't prove *factoring specifically* is hard, only that *some* NP problems are |
    | Huge upside: optimal logistics, drug and protein design, chip verification, scheduling, automated math proofs | Huge scientific milestone, but little changes day to day |
 
-2. **Danger meter** (gauges animate per field if P = NP):
-   - 🔴 Online banking and payments, HTTPS, messaging, digital signatures and identity, cryptocurrencies
-   - 🟠 Password storage (hash preimages become searchable), DRM, secure software updates
-   - 🟢 Physical security, one-time pads (information-theoretic, not based on hard problems)
+2. **The morning after P = NP:** the Act 3 day replays with a red clock, and every card flips to what goes wrong:
+   - cloud backups decrypted
+   - chats readable and impersonation
+   - UPI requests forged
+   - fake "signed" documents
+   - look-alike bank sites with a valid 🔒
+   - malware signed as updates
+   - cloned cards
+   - and streaming is "the least of your worries 🙂"
+
+   Punchline: *"Same day. Same apps. Nothing looks different, and that's the problem."*
 3. **Three caveats that make it less apocalyptic:**
    - A proof could be **non-constructive**: it proves an algorithm exists without giving it to us.
    - It could be **polynomial but useless**: n¹⁰⁰ is technically "fast" but slower than the age of the universe.
@@ -218,7 +225,7 @@
 
 ---
 
-## Act 6 — The other road + rebuilding: Quantum → PQC (4 min)
+## Act 6 — The other road + rebuilding: Quantum → PQC (5 min)
 
 **Goal:** Briefly contrast the quantum threat, introduce PQC, and be honest about its limits.
 
@@ -229,6 +236,15 @@
    - Quantum computers find periods exponentially faster. RSA, ECC and Diffie-Hellman all fall to a large, fault-tolerant quantum computer.
    - Key point: this needs **new hardware, not new math**. It's independent of P vs NP.
 2. **Harvest now, decrypt later:** adversaries record encrypted traffic *today* and decrypt it once the capability exists. That's why migration can't wait.
+   - **Shelf life of your secrets (interactive):** a slider sets "a break arrives in N years". Each item's secrecy bar turns red past that line:
+     - UPI OTP: 5 min
+     - WhatsApp chats: 10 y
+     - bank & ITR records: 10 y
+     - trade secrets: 20 y
+     - medical records: lifetime
+     - Aadhaar biometrics: forever
+
+     Rule (Mosca, simplified): *recorded today + must stay secret longer than the time to a break → already at risk.*
 3. **Post-quantum cryptography (PQC)** is built on *different* hard problems, with no known quantum shortcut:
 
    | Standard | Algorithm | Role | Hard problem |
@@ -271,6 +287,8 @@
 | Element | Act | What it does |
 |---|---|---|
 | Padlock zoom/crack | 0, 7 | Opening tension; closing callback (rebuilt lock) |
+| Day-in-your-life clock | 3, 5 | 8 daily moments light up; replays red as "the morning after" |
+| Shelf-life slider | 6 | Drag the break year; secrets past the line turn red |
 | AI-math timeline | 1 | Milestones drop in; the gaps visibly shrink |
 | Prime sprinkle + x/ln(x) curve | 1 | Primes 1–200 light up; smooth curve overlays |
 | Deadline slider | 2 | "2035" slides to "2030", then flashes "NOW" |
@@ -279,7 +297,7 @@
 | RSA-2048 scroll | 3 | A 617-digit number scrolls past |
 | Complexity slider | 4 | Drag n; bars for n², 2ⁿ, n! race; time counter |
 | P/NP Euler diagram | 4 | Circles build up; factoring placed; merge if P = NP |
-| Two-futures split + danger meter | 5 | Side-by-side outcomes; gauges per field |
+| Two-futures split | 5 | Side-by-side outcomes revealed click by click |
 | 2ˣ mod 15 cycle | 6 | Values orbit a circle, showing period 4 |
 | Lattice zoom | 6 | 2D → 3D → "500 dimensions" |
 
@@ -301,7 +319,7 @@
 
 **If running long, cut in this order:**
 1. ECC row and hybrid AES beat (Act 3), saves ~1 min
-2. Danger meter (Act 5), saves ~1 min
+2. Shelf-life slider demo (Act 6): describe it instead of dragging, saves ~1 min
 3. Lattice 3D animation (Act 6), saves ~30 s
 
 **Backup slides for Q&A**

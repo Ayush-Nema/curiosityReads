@@ -239,26 +239,52 @@ SLIDES.wall = {
 
 /* ───────────────────────── Act III ───────────────────────── */
 
-SLIDES.everywhere = {
-  chips: ['🔒 HTTPS', '🏦 Banking &amp; UPI', '⬇️ Software updates', '💬 Messaging apps', '🖥️ SSH',
-    '🛡️ VPNs', '🛂 e-Passports', '✉️ Email signing', '₿ Crypto wallets'],
-  init(el) {
-    $('.orbit', el).innerHTML = this.chips.map((c) => `<div class="orbit-chip">${c}</div>`).join('');
-  },
-  enter(el) {
-    const chips = $$('.orbit-chip', el);
-    const o = { phase: 0 };
-    const place = () => chips.forEach((c, i) => {
-      const a = o.phase + (i / chips.length) * Math.PI * 2;
-      c.style.left = `${Math.cos(a) * 520}px`;
-      c.style.top = `${Math.sin(a) * 250}px`;
-    });
-    place();
-    gsap.to(o, { phase: Math.PI * 2, duration: 60, ease: 'none', repeat: -1, onUpdate: place });
-    gsap.from(chips, { scale: 0, autoAlpha: 0, stagger: 0.12, duration: 0.6, ease: 'back.out(2)', delay: 0.4 });
-    gsap.from($('.orbit-core', el), { scale: 0, duration: 0.9, ease: 'elastic.out(1, 0.5)' });
-  },
-};
+// ── "A day in your life" data: shared by the Act III day slide and the Act V morning-after slide ──
+const DAY = [
+  { t: '07:00', e: '📱', what: 'Phone backs up your photos to the cloud', tag: 'TLS · ECC', after: 'Backups decrypted: photos & chats exposed' },
+  { t: '08:30', e: '💬', what: 'WhatsApp "good morning" to family', tag: 'Signal protocol · ECC', after: 'Recorded chats readable; someone can pose as you' },
+  { t: '09:15', e: '☕', what: 'UPI payment at the chai stall', tag: 'TLS + signed requests', after: 'Payment requests forged in your name' },
+  { t: '10:00', e: '🪪', what: 'Aadhaar e-KYC / DigiLocker', tag: 'Digital signatures', after: 'Fake "signed" documents look genuine' },
+  { t: '13:00', e: '🚆', what: 'IRCTC booking & net-banking', tag: 'HTTPS · RSA/ECC', after: 'Look-alike bank site with a valid 🔒' },
+  { t: '16:00', e: '⬇️', what: 'Phone installs an OS update', tag: 'Code signing', after: 'Malware signed as a genuine update' },
+  { t: '19:00', e: '💳', what: 'Tap your card at the store', tag: 'EMV chip · RSA', after: 'Cloned cards pass the chip check' },
+  { t: '21:30', e: '📺', what: 'Stream a movie', tag: 'HTTPS + DRM', after: 'Honestly, the least of your worries 🙂' },
+];
+const dayPos = (i) => 10 + i * (80 / (DAY.length - 1)); // % along the line
+
+// Builds the day timeline, then sweeps a clock marker across it.
+// broken = false: cards pop in one by one.  broken = true: cards flip from normal to red.
+function playDay(el, broken) {
+  $('.day-events', el).innerHTML = DAY.map((d, i) => `
+    <div class="ev ${i % 2 ? 'down' : 'up'}" style="left:${dayPos(i)}%">
+      <div class="ev-dot"></div>
+      <div class="ev-card"><b class="ev-time">${d.t}</b><p class="ev-what">${d.e} ${d.what}</p><span class="ev-tag">${d.tag}</span></div>
+    </div>`).join('');
+  const evs = $$('.ev', el), clock = $('.day-clock', el);
+  clock.textContent = '06:00';
+  const SWEEP = 7, START = 2, END = 98;
+  const tl = gsap.timeline({ delay: 0.4 });
+  tl.from($('.day-line', el), { scaleX: 0, transformOrigin: 'left', duration: 0.8, ease: 'power3.inOut' })
+    .fromTo($('.day-marker', el), { left: `${START}%`, autoAlpha: 0 }, { left: `${END}%`, autoAlpha: 1, duration: SWEEP, ease: 'none' });
+  evs.forEach((ev, i) => {
+    const at = 0.8 + (SWEEP * (dayPos(i) - START)) / (END - START);
+    const card = $('.ev-card', ev);
+    if (!broken) {
+      gsap.set(card, { autoAlpha: 0 });
+      tl.fromTo(card, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: 'back.out(2)' }, at);
+    } else {
+      tl.to(card, { rotationX: 90, transformPerspective: 600, duration: 0.18, ease: 'power1.in' }, at)
+        .call(() => { ev.classList.add('broken'); $('.ev-tag', ev).textContent = `✗ ${DAY[i].after}`; }, null, at + 0.18)
+        .to(card, { rotationX: 0, duration: 0.25, ease: 'power1.out' }, at + 0.18);
+    }
+    tl.call(() => { clock.textContent = DAY[i].t; }, null, at)
+      .fromTo($('.ev-dot', ev), { scale: 2.5 }, { scale: 1, duration: 0.5, immediateRender: false }, at);
+  });
+  tl.call(() => { clock.textContent = '23:00'; });
+}
+
+SLIDES.day = { enter(el) { playDay(el, false); } };
+SLIDES.dayafter = { enter(el) { playDay(el, true); } };
 
 SLIDES.trapdoor = {
   divisors: [2, 3, 5, 7, 11, 13, 17],
@@ -486,13 +512,6 @@ SLIDES.futures = {
   },
 };
 
-SLIDES.danger = {
-  enter(el) {
-    gsap.from($$('.meter', el), { x: -40, autoAlpha: 0, stagger: 0.08, duration: 0.5 });
-    gsap.from($$('.meter .bar-fill', el), { width: 0, duration: 1.3, stagger: 0.12, ease: 'power3.out', delay: 0.4 });
-  },
-};
-
 /* ───────────────────────── Act VI ───────────────────────── */
 
 SLIDES.shor = {
@@ -508,6 +527,32 @@ SLIDES.shor = {
         .fromTo(nodes[(k + 1) % 4], { boxShadow: '0 0 50px #ff4d9a' }, { boxShadow: '0 0 0px rgba(0,0,0,0)', duration: 0.45 });
     });
     gsap.from($$('.seq div', el), { autoAlpha: 0, y: 20, stagger: 0.8, duration: 0.3, delay: 0.6 });
+  },
+};
+
+SLIDES.shelf = {
+  init(el) {
+    $('.s-axis', el).innerHTML = [0, 10, 20, 30, 40, 50, 60].map((y) => `<span style="left:${(y / 60) * 100}%${y === 60 ? ';transform:translateX(-100%)' : ''}">${y}y</span>`).join('');
+    $('.brk', el).addEventListener('input', () => this.update(el));
+  },
+  update(el) {
+    const n = +$('.brk', el).value;
+    $('.brk-out', el).textContent = n;
+    $('.shelf', el).style.setProperty('--n', n);
+    for (const row of $$('.srow[data-y]', el)) {
+      const y = +row.dataset.y;
+      const risk = y > n;
+      $('.s-bar', row).style.width = `${Math.max(0.6, (y / 60) * 100)}%`;
+      $('.s-safe', row).style.width = `${risk ? (n / y) * 100 : 100}%`;
+      row.classList.toggle('at-risk', risk);
+      $('.s-status', row).textContent = risk ? 'AT RISK' : 'safe';
+    }
+  },
+  enter(el) {
+    $('.brk', el).value = 10;
+    this.update(el);
+    gsap.from($$('.s-bar', el), { width: 0, duration: 1.2, stagger: 0.12, ease: 'power3.out', delay: 0.3 });
+    gsap.from($('.brk-line', el), { autoAlpha: 0, scaleY: 0, duration: 0.6, delay: 1.2 });
   },
 };
 
@@ -613,6 +658,7 @@ SLIDES.closing = {
 
 SLIDES.thanks = {
   enter(el) {
+    $('.sources', el).open = false; // sources start collapsed
     gsap.from($$('.center > *', el), { y: 40, autoAlpha: 0, stagger: 0.2, duration: 0.8 });
   },
 };
