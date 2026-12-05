@@ -86,6 +86,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .foot { margin-top: auto; font-size: 22px; text-align: center; }
 .foot.dim { font-size: 17px; }
 .mono { font-family: var(--mono); }
+.nowrap { white-space: nowrap; }
 .statement { font-size: 58px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; max-width: 1300px; }
 .statement.small { font-size: 40px; margin-top: 50px; text-align: center; }
 .chain ~ .statement.small, .hyb ~ .statement.small { margin-bottom: auto; }
@@ -482,6 +483,47 @@ q { quotes: "“" "”"; }
 }
 .brk-line span { position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); font: 700 14px var(--mono); color: var(--red); text-transform: uppercase; }
 .foot + .shelf-note { margin-top: 6px; }
+
+/* ───────────────────────── Appendix ───────────────────────── */
+.back {
+  position: absolute; top: 88px; right: 100px; z-index: 3; cursor: pointer;
+  font: 600 16px var(--mono); color: var(--violet); background: none;
+  border: 1px solid rgba(166,139,255,.45); border-radius: 999px; padding: 8px 16px;
+}
+.back:hover { background: rgba(166,139,255,.12); }
+.appx-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-block: auto; }
+.appx-card {
+  display: flex; flex-direction: column; gap: 10px; min-height: 210px; padding: 26px; text-align: left; cursor: pointer;
+  font-family: var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  transition: translate .15s, border-color .15s, box-shadow .15s;
+}
+.appx-card:hover { translate: 0 -4px; border-color: var(--violet); box-shadow: 0 0 30px rgba(166,139,255,.2); }
+.appx-card b { font: 700 30px var(--mono); color: var(--violet); }
+.appx-card span { font-size: 24px; font-weight: 700; line-height: 1.25; }
+.appx-card small { margin-top: auto; font-size: 17px; color: var(--dim); }
+.code {
+  margin: 0 0 22px; padding: 18px 22px; white-space: pre; overflow-x: auto;
+  font: 22px/1.5 var(--mono); color: #cfe3ff; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 14px;
+}
+.code.big { font-size: 44px; text-align: center; color: var(--violet); }
+.tbl.compact .tr { padding: 16px 26px; font-size: 22px; }
+.tr small { display: block; font-size: 15px; font-weight: 400; color: var(--dim); }
+.math { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.math li span { display: block; font-size: 16px; color: var(--dim); }
+.math li b { font: 700 28px var(--mono); }
+.math li small { display: block; font: 15px var(--mono); color: var(--dim); margin-top: 2px; }
+.formula.small { font-size: 28px; margin: 6px 0 12px; }
+.card .bullets li { font-size: 21px; }
+.hist { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.hist li { display: grid; grid-template-columns: 80px 1fr; gap: 14px; font-size: 21px; line-height: 1.4; }
+.hist li b { font: 700 22px var(--mono); color: var(--glow); }
+.rh-box { margin-top: 24px; padding: 18px 26px; font-size: 20px; line-height: 1.45; border-radius: 16px; border: 1px dashed rgba(166,139,255,.5); background: rgba(166,139,255,.06); }
+.ecc-split { grid-template-columns: 880px 1fr; gap: 50px; }
+.ecc-canvas { width: 100%; height: auto; }
+.ecc-box { font-size: 21px; margin-top: 10px; }
+.gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 44px; margin-block: auto; }
+.gloss div { display: grid; grid-template-columns: 230px 1fr; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 19px; line-height: 1.35; }
+.gloss b { font: 700 18px var(--mono); color: var(--violet); }
 
 /* ───────────────────────── Close ───────────────────────── */
 .sources { margin-top: 40px; width: 1300px; text-align: left; }

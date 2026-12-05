@@ -656,6 +656,88 @@ SLIDES.closing = {
   },
 };
 
+/* ───────────────────────── Appendix ───────────────────────── */
+
+SLIDES.appendix = {
+  enter(el) {
+    gsap.from($$('.appx-card', el), { y: 50, autoAlpha: 0, stagger: 0.07, duration: 0.6, ease: 'power3.out' });
+  },
+};
+
+SLIDES['appx-symmetric'] = {
+  enter(el) {
+    gsap.from($$('.tr:not(.th)', el), { x: -40, autoAlpha: 0, stagger: 0.1, duration: 0.5 });
+  },
+};
+
+// Elliptic-curve point addition on y² = x³ − 2x + 2, drawn on a canvas.
+SLIDES['appx-ecc'] = {
+  steps: 4,
+  enter(el) {
+    const canvas = $('canvas', el), g = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const X0 = -2.4, X1 = 2.6, YS = 3.3;                       // visible window
+    const sx = (x) => ((x - X0) / (X1 - X0)) * W;
+    const sy = (y) => H / 2 - (y * (H / 2)) / YS;
+    const f = (x) => x ** 3 - 2 * x + 2;
+    const ROOT = -1.7693;                                       // where the curve crosses y = 0
+
+    const P = [-1.5, Math.sqrt(f(-1.5))], Q = [0, Math.sqrt(f(0))];
+    const lam = (Q[1] - P[1]) / (Q[0] - P[0]);
+    const x3 = lam ** 2 - P[0] - Q[0];
+    const R1 = [x3, P[1] + lam * (x3 - P[0])];                 // third intersection
+    const R = [x3, -R1[1]];                                     // P + Q (reflected)
+
+    const S = this.S = { curve: 0, pts: 0, line: 0, flip: 0 };
+    gsap.to(S, { curve: 1, duration: 1.5, ease: 'power2.inOut', delay: 0.3 });
+
+    // Curve outline: upper branch right→root, then lower branch root→right.
+    const pts = [];
+    for (let x = X1; x >= ROOT; x -= 0.01) pts.push([x, Math.sqrt(Math.max(0, f(x)))]);
+    pts.push([ROOT, 0]);
+    for (let x = ROOT; x <= X1; x += 0.01) pts.push([x, -Math.sqrt(Math.max(0, f(x)))]);
+
+    const dot = (p, color, label, a = 1) => {
+      g.globalAlpha = a;
+      g.fillStyle = color; g.beginPath(); g.arc(sx(p[0]), sy(p[1]), 10, 0, Math.PI * 2); g.fill();
+      g.font = '700 26px "Space Grotesk", sans-serif'; g.fillText(label, sx(p[0]) + 16, sy(p[1]) - 14);
+      g.globalAlpha = 1;
+    };
+
+    function draw() {
+      g.clearRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(140,160,255,.25)'; g.lineWidth = 1.5;          // axes
+      g.beginPath(); g.moveTo(0, sy(0)); g.lineTo(W, sy(0)); g.moveTo(sx(0), 0); g.lineTo(sx(0), H); g.stroke();
+      g.strokeStyle = '#a68bff'; g.lineWidth = 4; g.shadowColor = '#a68bff'; g.shadowBlur = 14;
+      g.beginPath();
+      pts.slice(0, Math.floor(pts.length * S.curve)).forEach(([x, y], i) => (i ? g.lineTo(sx(x), sy(y)) : g.moveTo(sx(x), sy(y))));
+      g.stroke(); g.shadowBlur = 0;
+      if (S.line > 0) {                                                     // chord through P, Q, R'
+        const xa = P[0] - 0.4, xb = P[0] + (R1[0] + 0.4 - P[0]) * S.line;
+        g.strokeStyle = '#ffc542'; g.lineWidth = 2.5; g.setLineDash([10, 8]);
+        g.beginPath(); g.moveTo(sx(xa), sy(P[1] + lam * (xa - P[0]))); g.lineTo(sx(xb), sy(P[1] + lam * (xb - P[0]))); g.stroke();
+        g.setLineDash([]);
+        if (S.line > 0.95) dot(R1, '#ffc542', '', 1);
+      }
+      if (S.flip > 0) {                                                     // reflect R' down to P + Q
+        g.strokeStyle = '#3dffa2'; g.lineWidth = 2; g.setLineDash([4, 6]);
+        g.beginPath(); g.moveTo(sx(R1[0]), sy(R1[1])); g.lineTo(sx(R[0]), sy(R1[1] + (R[1] - R1[1]) * S.flip)); g.stroke();
+        g.setLineDash([]);
+        dot([R[0], R1[1] + (R[1] - R1[1]) * S.flip], '#3dffa2', S.flip > 0.95 ? 'P + Q' : '');
+      }
+      if (S.pts > 0) { dot(P, '#4de2ff', 'P', S.pts); dot(Q, '#4de2ff', 'Q', S.pts); }
+    }
+    gsap.ticker.add(draw);
+    return () => gsap.ticker.remove(draw);
+  },
+  step(n) {
+    const S = this.S;
+    if (n === 1) gsap.to(S, { pts: 1, duration: 0.6 });
+    if (n === 2) gsap.to(S, { line: 1, duration: 1, ease: 'power2.out' });
+    if (n === 3) gsap.to(S, { flip: 1, duration: 0.9, ease: 'power2.inOut' });
+  },
+};
+
 SLIDES.thanks = {
   enter(el) {
     $('.sources', el).open = false; // sources start collapsed

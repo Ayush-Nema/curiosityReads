@@ -11,7 +11,7 @@
   // Background glow color per act (first word(s) of data-act before " · ").
   const GLOW = {
     'Cold open': '--red', 'Act I': '--cyan', 'Act II': '--amber', 'Act III': '--violet',
-    'Act IV': '--cyan', 'Act V': '--mag', 'Act VI': '--green', 'Close': '--cyan',
+    'Act IV': '--cyan', 'Act V': '--mag', 'Act VI': '--green', 'Close': '--cyan', 'Appendix': '--violet',
   };
 
   // How each data-anim value enters.
@@ -111,6 +111,14 @@
 
   // Buttons should not keep focus (Space/Enter would re-click them instead of advancing).
   deck.addEventListener('click', (e) => { e.target.closest('button, summary')?.blur(); });
+
+  // Jump links: <button data-goto="slide-id"> jumps to the slide with that data-id (used by the appendix).
+  deck.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-goto]');
+    if (!link) return;
+    const i = slides.findIndex((s) => s.dataset.id === link.dataset.goto);
+    if (i >= 0) show(i);
+  });
 
   addEventListener('resize', fit);
   fit();

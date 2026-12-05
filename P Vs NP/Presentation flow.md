@@ -322,8 +322,22 @@
 2. Shelf-life slider demo (Act 6): describe it instead of dragging, saves ~1 min
 3. Lattice 3D animation (Act 6), saves ~30 s
 
-**Backup slides for Q&A**
-- *"Can AI solve everything?"* Turing's halting problem: some problems are provably unsolvable by any algorithm.
-- *"Does RH matter at all for crypto?"* GRH nuance: it gives stronger guarantees for some number-theory algorithms (e.g., deterministic primality testing), but no factoring speedup.
-- *"Wouldn't a 3-attempt login limit protect me?"* Only against online guessing. Offline attacks on stolen hashes or intercepted traffic have no attempt limit.
-- *"When will a quantum computer break RSA?"* Unknown. Estimates vary widely, which is why harvest-now-decrypt-later drives urgency.
+**Backup slides for Q&A:** see the Appendix section below.
+
+---
+
+## Appendix (Q&A backup, slides 40–48)
+
+These come after "Thank you". An index slide links to each one, and "↩ Appendix" returns to the index.
+
+| # | Slide | What it answers |
+|---|---|---|
+| A1 | "Can AI solve everything?" | Turing's halting problem: the `paradox(paradox)` program proves some problems are unsolvable by any algorithm or AI |
+| A2 | "My bank locks me out after 3 tries!" | Online guessing (limits work) vs offline attacks on stolen hashes and recorded traffic (no limit). *"Attempt limits protect the door, not the math."* |
+| A3 | "When will a quantum computer break RSA?" | Today ~100–1,000 useful qubits. RSA-2048 estimate fell from ~20M (2019) to under 1M noisy qubits, in under a week (Gidney, Google, May 2025). No one knows the date, and harvest-now-decrypt-later makes data lifetime the real question |
+| A4 | "Is AES / SHA-256 / my password safe?" | Table: RSA/ECC, AES-256, AES-128, SHA-256, PQC and one-time pad vs a large quantum computer vs a practical P = NP |
+| A5 | RSA math, end to end | p, q → n → φ → e → d with 61 × 53; why decryption works (Euler); real-world e = 65537, OAEP/PSS |
+| A6 | Elliptic curves in one picture | Animated chord-and-reflect point addition on y² = x³ − 2x + 2; k·P is easy, recovering k is the discrete log |
+| A7 | Why is P vs NP so hard to prove? | Cook/Levin 1971, Karp 1972, Clay 2000, 100+ failed proofs; barriers (relativization, natural proofs, algebrization); expert polls favor P ≠ NP; RH vs GRH box |
+| A8 | Glossary | Plain-language definitions of 14 terms |
+

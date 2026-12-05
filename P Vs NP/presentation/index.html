@@ -669,6 +669,191 @@
   </div>
 </section>
 
+<!-- ═════════════════════════ APPENDIX (Q&A backup) ═════════════════════════ -->
+
+<section class="slide" data-id="appendix" data-act="Appendix">
+  <h2 class="title">Appendix: answers on demand</h2>
+  <div class="appx-grid">
+    <button class="appx-card" data-goto="appx-halting"><b>A1</b><span>Can AI solve everything?</span><small>Turing's halting problem</small></button>
+    <button class="appx-card" data-goto="appx-attempts"><b>A2</b><span>My bank locks me out after 3 tries!</span><small>Online vs offline attacks</small></button>
+    <button class="appx-card" data-goto="appx-quantum"><b>A3</b><span>When will quantum break RSA?</span><small>What we know, what we don't</small></button>
+    <button class="appx-card" data-goto="appx-symmetric"><b>A4</b><span>Is AES / SHA-256 safe?</span><small>Quantum vs P = NP, algorithm by algorithm</small></button>
+    <button class="appx-card" data-goto="appx-rsamath"><b>A5</b><span>RSA math, end to end</span><small>Key generation & why it works</small></button>
+    <button class="appx-card" data-goto="appx-ecc"><b>A6</b><span>Elliptic curves in one picture</span><small>Point addition, animated</small></button>
+    <button class="appx-card" data-goto="appx-hard"><b>A7</b><span>Why is P vs NP so hard to prove?</span><small>50 years of failed proofs</small></button>
+    <button class="appx-card" data-goto="appx-glossary"><b>A8</b><span>Glossary</span><small>Every term in plain language</small></button>
+  </div>
+  <p class="foot dim">Click a card to jump to it · "↩ Appendix" on each slide comes back here</p>
+  <aside class="notes">Q&amp;A backup. Not part of the timed talk.</aside>
+</section>
+
+<section class="slide" data-id="appx-halting" data-act="Appendix">
+  <button class="back" data-goto="appendix">↩ Appendix</button>
+  <h2 class="title">"Can AI solve everything?" No, and it's provable</h2>
+  <div class="split">
+    <div>
+      <p class="body" data-step="1">1936, Alan Turing. Suppose someone builds a perfect predictor:</p>
+      <pre class="code" data-step="1">will_halt(program, input)   # True if it eventually stops</pre>
+      <p class="body" data-step="2">Now write a program that does the <b>opposite</b> of the prediction:</p>
+      <pre class="code" data-step="2">def paradox(program):
+    if will_halt(program, program):
+        while True: pass    # loop forever
+    else:
+        return              # stop</pre>
+    </div>
+    <div>
+      <pre class="code big" data-step="3">paradox(paradox)</pre>
+      <p class="body" data-step="3">Predicts "stops" → it loops. Predicts "loops" → it stops. Either way the predictor is wrong, so <b class="c-violet">will_halt cannot exist</b>.</p>
+      <p class="statement small" data-step="4">Some limits are engineering. Others are mathematical. <span class="c-violet">No AI removes the second kind.</span></p>
+    </div>
+  </div>
+  <aside class="notes">Not because computers are slow: it's a mathematical impossibility. P vs NP is about what's fast; the halting problem is about what's possible at all.</aside>
+</section>
+
+<section class="slide" data-id="appx-attempts" data-act="Appendix">
+  <button class="back" data-goto="appendix">↩ Appendix</button>
+  <h2 class="title">"My bank locks me out after 3 tries!"</h2>
+  <div class="duo">
+    <div class="card tall">
+      <div class="kicker c-green">Online guessing: limits work</div>
+      <div class="emoji">🔐</div>
+      <p>You type at the login screen. After 3 wrong tries the account locks. Guessing your password this way is hopeless.</p>
+    </div>
+    <div class="card tall" data-step="1" data-anim="right">
+      <div class="kicker c-red">Offline attacks: no door to lock</div>
+      <ul class="bullets">
+        <li>🗄️ <b>Stolen password database:</b> attackers test billions of guesses per second on GPUs. Salted, slow hashes (bcrypt, Argon2) slow them down.</li>
+        <li>📡 <b>Recorded encrypted traffic:</b> no server involved, so no limit at all.</li>
+        <li>🧮 <b>A math break</b> (P = NP, Shor) attacks the encryption itself, never your login screen.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="statement small" data-step="2" data-anim="pop">Attempt limits protect the <span class="c-green">door</span>, not the <span class="c-red">math</span>.</p>
+</section>
+
+<section class="slide" data-id="appx-quantum" data-act="Appendix">
+  <button class="back" data-goto="appendix">↩ Appendix</button>
+  <h2 class="title">"When will a quantum computer break RSA?"</h2>
+  <div class="trio">
+    <div class="card" data-step="1" data-anim="up"><div class="emoji">🔬</div><h3>Today</h3><p>Shor's algorithm has only factored tiny numbers on real hardware. Machines with useful error rates have roughly 100–1,000 qubits.</p></div>
+    <div class="card" data-step="2" data-anim="up"><div class="emoji">📉</div><h3>The target keeps dropping</h3><p>RSA-2048 estimate: ~20 million noisy qubits (2019) → <b class="c-cyan">under 1 million, in under a week</b> (Gidney, Google, May 2025).</p></div>
+    <div class="card hot" data-step="3" data-anim="up"><div class="emoji">❓</div><h3>Nobody knows the date</h3><p>Expert estimates vary widely. Hardware, error correction and algorithms all have to line up, and progress comes in jumps.</p></div>
+  </div>
+  <p class="statement small" data-step="4" data-anim="fade">With harvest-now-decrypt-later, the real question isn't <i>when</i>, it's <span class="c-amber">how long your data must stay secret</span>.</p>
+  <p class="foot dim">Sources: arXiv:2505.15917 (Gidney 2025) · Google Security Blog, "Tracking the cost of quantum factoring" (2025)</p>
+  <aside class="notes">Don't give a date. The Gidney paper is a resource estimate, not a machine. Qubit counts from vendors aren't comparable (physical vs logical qubits).</aside>
+</section>
+
+<section class="slide" data-id="appx-symmetric" data-act="Appendix">
+  <button class="back" data-goto="appendix">↩ Appendix</button>
+  <h2 class="title">"Is AES / SHA-256 / my password safe?"</h2>
+  <div class="tbl compact">
+    <div class="tr th"><span>Algorithm</span><span>Large quantum computer</span><span>Practical P = NP</span></div>
+    <div class="tr"><span>RSA / ECC <small>key exchange, signatures</small></span><span class="c-red">✗ Broken (Shor)</span><span class="c-red">✗ Broken</span></div>
+    <div class="tr"><span>AES-256 <small>bulk encryption</small></span><span class="c-green">✓ Safe: Grover halves it to ~128-bit</span><span class="c-red">✗ In principle: key search is an NP problem</span></div>
+    <div class="tr"><span>AES-128</span><span class="c-amber">⚠ Weakened to ~64-bit</span><span class="c-red">✗ In principle</span></div>
+    <div class="tr"><span>SHA-256 <small>hashes, passwords</small></span><span class="c-green">✓ Safe</span><span class="c-red">✗ Preimages become searchable</span></div>
+    <div class="tr"><span>PQC <small>ML-KEM, ML-DSA</small></span><span class="c-green">✓ Designed to resist</span><span class="c-red">✗ Still built on NP problems</span></div>
+    <div class="tr"><span>One-time pad</span><span class="c-green">✓ Safe</span><span class="c-green">✓ Safe: no hard problem at all</span></div>
+  </div>
+  <p class="foot dim">"In principle": the real impact depends on how fast the P = NP algorithm actually runs.</p>
+  <aside class="notes">Symmetric crypto survives quantum computers by doubling key sizes. Nothing built on a computational hard problem survives a practical P = NP proof.</aside>
+</section>
+
+<section class="slide" data-id="appx-rsamath" data-act="Appendix">
+  <button class="back" data-goto="appendix">↩ Appendix</button>
+  <h2 class="title">RSA math, end to end</h2>
+  <div class="duo">
+    <div class="card tall">
+      <div class="kicker">Key generation</div>
+      <ol class="math">
+        <li data-step="1"><span>Pick two secret primes</span><b>p = 61, q = 53</b></li>
+        <li data-step="2"><span>Public modulus</span><b>n = p · q = 3233</b></li>
+        <li data-step="3"><span>Euler's totient</span><b>φ = (p − 1)(q − 1) = 3120</b></li>
+        <li data-step="4"><span>Public exponent, with gcd(e, φ) = 1</span><b>e = 17</b></li>
+        <li data-step="5"><span>Private exponent: e · d ≡ 1 (mod φ)</span><b>d = 2753</b><small>17 × 2753 = 46801 = 15 × 3120 + 1</small></li>
+      </ol>
+    </div>
+    <div class="card tall">
+      <div data-step="6">
+        <div class="kicker">Why decryption works</div>
+        <p class="formula small">c<sup>d</sup> = m<sup>ed</sup> = m<sup>1 + kφ</sup> ≡ m (mod n)</p>
+        <p>Euler's theorem: m<sup>φ</sup> ≡ 1 (mod n), so the extra kφ wraps around to nothing. (It holds for every m, via the Chinese remainder theorem.)</p>
+      </div>
+      <div data-step="7">
+        <div class="kicker c-amber">In the real world</div>
+        <ul class="bullets">
+          <li>e = 65537, n ≥ 2048 bits</li>
+          <li>OAEP padding for encryption, PSS for signatures</li>
+          <li>Knowing φ requires knowing p and q, which is why factoring n breaks it</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="appx-ecc" data-act="Appendix">
+  <button class="back" data-goto="appendix">↩ Appendix</button>
+  <h2 class="title">Elliptic curves in one picture</h2>
+  <div class="split ecc-split">
+    <canvas class="ecc-canvas" width="880" height="620"></canvas>
+    <div class="split-text">
+      <p class="body">An elliptic curve: <b class="mono c-violet nowrap">y² = x³ − 2x + 2</b></p>
+      <p class="body" data-step="1">Pick two points <b class="c-cyan">P</b> and <b class="c-cyan">Q</b> on the curve.</p>
+      <p class="body" data-step="2">The line through them always hits the curve at <b class="c-amber">exactly one more point</b>.</p>
+      <p class="body" data-step="3">Flip it over the x-axis: that's <b class="c-green">P + Q</b>, the curve's own way of "adding".</p>
+      <div class="seed ecc-box" data-step="4">Adding P to itself k times (k·P) is fast: about 2 × 256 steps for a 256-bit k. Getting k back from k·P is the <b>elliptic-curve discrete log</b>, which is hard.<br><span class="dim">Real ECC works over a finite field, not real numbers, but the idea is the same.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-id="appx-hard" data-act="Appendix">
+  <button class="back" data-goto="appendix">↩ Appendix</button>
+  <h2 class="title">Why is P vs NP so hard to prove?</h2>
+  <div class="duo">
+    <div class="card tall">
+      <div class="kicker">50+ years of trying</div>
+      <ul class="hist">
+        <li data-step="1"><b>1971</b><span>Stephen Cook shows SAT is NP-complete (Leonid Levin independently, in the USSR)</span></li>
+        <li data-step="1"><b>1972</b><span>Richard Karp: 21 classic problems are NP-complete</span></li>
+        <li data-step="2"><b>2000</b><span>Clay Institute names it a $1M Millennium Prize Problem</span></li>
+        <li data-step="2"><b>100+</b><span>published "proofs" of P = NP or P ≠ NP, all wrong (Woeginger's list)</span></li>
+      </ul>
+    </div>
+    <div class="card tall">
+      <div class="kicker c-mag">Barriers: proof styles known not to work</div>
+      <ul class="hist">
+        <li data-step="3"><b>1975</b><span>Relativization (Baker–Gill–Solovay)</span></li>
+        <li data-step="3"><b>1994</b><span>Natural proofs (Razborov–Rudich)</span></li>
+        <li data-step="3"><b>2008</b><span>Algebrization (Aaronson–Wigderson)</span></li>
+      </ul>
+      <p data-step="4">Polls of researchers (Gasarch: 2002, 2012, 2019): a large majority believe <b class="c-green">P ≠ NP</b>.</p>
+    </div>
+  </div>
+  <div class="rh-box" data-step="5"><b class="c-violet">Riemann vs GRH:</b> the Generalized RH would make the Miller primality test deterministic, but AKS (2002) already tests primality in polynomial time without it. <b>Neither speeds up factoring.</b></div>
+</section>
+
+<section class="slide" data-id="appx-glossary" data-act="Appendix">
+  <button class="back" data-goto="appendix">↩ Appendix</button>
+  <h2 class="title">Glossary</h2>
+  <div class="gloss">
+    <div><b>P</b><span>Problems a computer can solve quickly (time grows like n², n³…).</span></div>
+    <div><b>NP</b><span>Problems whose answers can be checked quickly.</span></div>
+    <div><b>NP-complete</b><span>The hardest problems in NP. Solve one fast and you solve all of NP fast.</span></div>
+    <div><b>NP-hard</b><span>At least as hard as NP-complete; answers may not even be quick to check.</span></div>
+    <div><b>Polynomial vs exponential</b><span>n² grows gently; 2ⁿ doubles with every extra item.</span></div>
+    <div><b>RSA</b><span>Public-key encryption and signatures; secure if factoring is hard.</span></div>
+    <div><b>ECC</b><span>Elliptic-curve crypto: RSA's job with smaller keys; relies on the discrete log.</span></div>
+    <div><b>AES</b><span>Fast symmetric cipher that encrypts the actual data with one shared key.</span></div>
+    <div><b>Hash (SHA-256)</b><span>One-way fingerprint of data, used for passwords, signatures and integrity.</span></div>
+    <div><b>PQC</b><span>Post-quantum cryptography: algorithms built on problems quantum computers can't shortcut.</span></div>
+    <div><b>KEM</b><span>Key encapsulation mechanism: how two sides agree on a secret key (e.g. ML-KEM).</span></div>
+    <div><b>Lean</b><span>A proof assistant: software that mechanically checks every step of a proof.</span></div>
+    <div><b>Harvest now, decrypt later</b><span>Record encrypted data today; decrypt it once a break arrives.</span></div>
+    <div><b>Crypto agility</b><span>Designing systems so algorithms can be swapped out quickly.</span></div>
+  </div>
+</section>
+
 </main>
 
 <script src="vendor/gsap.min.js"></script>

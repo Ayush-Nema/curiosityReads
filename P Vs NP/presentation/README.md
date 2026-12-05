@@ -27,6 +27,14 @@ Open `index.html` in Chrome (or Edge, Safari or Firefox). That's it.
 - **Build RSA live:** type any number from 0 to 3232, then press the button or `Enter`. Press `Esc` to leave the input box.
 - **Feel the explosion:** drag the slider and toggle the "1000× faster computer" button.
 
+## Appendix (Q&A backup)
+
+Slides 40–48 come after "Thank you" and aren't part of the timed talk.
+
+- **Index (slide 40):** press `→` after "Thank you" to reach it. Each card is a question; click one to jump straight to its answer.
+- **Getting back:** "↩ Appendix" (top-right of every appendix slide) returns to the index.
+- **Your own jump links:** add `data-goto="<slide data-id>"` to any button.
+
 ## Files
 
 ```
