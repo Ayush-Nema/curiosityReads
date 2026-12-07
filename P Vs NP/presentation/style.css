@@ -68,6 +68,30 @@ body::before {                      /* act-colored ambient glow */
 }
 .notes { display: none; }
 
+/* Slide index: nearly invisible ☰ in the bottom-left corner, drawer slides up from the bottom */
+#index-toggle {
+  position: fixed; left: 10px; bottom: 10px; z-index: 12; width: 34px; height: 34px; border-radius: 10px;
+  font-size: 18px; line-height: 1; color: var(--ink); background: transparent; border: 1px solid transparent;
+  opacity: .15; cursor: pointer; transition: opacity .2s, background .2s, border-color .2s;
+}
+#index-toggle:hover, #index-toggle.on { opacity: 1; background: rgba(10,12,26,.9); border-color: var(--line); }
+#index-panel {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; max-height: 62vh; overflow-y: auto;
+  padding: 22px 26px 56px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px 26px;
+  background: rgba(6, 8, 18, .96); border-top: 1px solid var(--line); backdrop-filter: blur(10px);
+  box-shadow: 0 -20px 60px rgba(0,0,0,.6); animation: ix-up .25s ease-out;
+}
+#index-panel[hidden] { display: none; }  /* needed: display:grid above would override the hidden attribute */
+@keyframes ix-up { from { transform: translateY(30px); opacity: 0; } }
+.ix-group h5 { margin: 0 0 8px; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+.ix-group button {
+  display: flex; gap: 10px; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; text-align: left; cursor: pointer;
+  font: 14px/1.3 var(--sans); color: #c9d0f5; background: none;
+}
+.ix-group button em { flex: none; width: 22px; font: 12px/1.5 var(--mono); font-style: normal; color: var(--dim); }
+.ix-group button:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+.ix-group button.current { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--ink); box-shadow: inset 3px 0 0 var(--c); }
+
 /* ───────────────────────── Typography ───────────────────────── */
 h1, h2, h3, h4, p { margin: 0; }
 .mega { font-size: 220px; font-weight: 700; letter-spacing: -.04em; line-height: 1; }

@@ -15,6 +15,8 @@
 <div id="hud"><span id="act-label"></span><span id="counter"></span></div>
 <div id="progress"><div id="progress-bar"></div></div>
 <div id="notes-panel" hidden></div>
+<button id="index-toggle" title="Slide index (I)" aria-label="Open slide index">☰</button>
+<nav id="index-panel" hidden></nav>
 
 <!--
   HOW SLIDES WORK (see README.md)
@@ -22,12 +24,13 @@
   - data-act = label shown top-left (and sets the background glow color).
   - Any element with data-step="N" stays hidden until the Nth press of →. Optional data-anim: up | left | right | pop | fade.
   - <aside class="notes"> = speaker notes (press S).
+  - data-title = optional short name for the slide index (otherwise its <h2> is used).
 -->
 <main id="deck">
 
 <!-- ═════════════════════════ COLD OPEN ═════════════════════════ -->
 
-<section class="slide" data-id="title" data-act="">
+<section class="slide" data-id="title" data-title="Title" data-act="">
   <div class="center">
     <div class="kicker">Tech Forum · December 2026</div>
     <h1 class="mega"><span class="c-cyan">P</span> <span class="vs">vs</span> <span class="c-mag">NP</span></h1>
@@ -37,7 +40,7 @@
   <aside class="notes">Welcome. Don't explain anything yet. Let the "vs / = / ≠" glitch run for a few seconds.</aside>
 </section>
 
-<section class="slide" data-id="padlock" data-act="Cold open">
+<section class="slide" data-id="padlock" data-title="The padlock" data-act="Cold open">
   <div class="center">
     <div class="url"><span class="url-lock">🔒</span> https://<b>yourbank.com</b></div>
     <svg class="lock" viewBox="0 0 200 240" width="250" aria-hidden="true">
@@ -54,7 +57,7 @@
   <aside class="notes">Ask the room. Step 3 cracks the lock, so pause after it.</aside>
 </section>
 
-<section class="slide" data-id="prince" data-act="Cold open">
+<section class="slide" data-id="prince" data-title="“There are things worse than that”" data-act="Cold open">
   <div class="split">
     <img class="shot" src="../images/Matthew%20Prince%20statement.png" alt="Reply on X: so y'all did crack RSA 2048? Matthew Prince: There are things worse than that.">
     <div class="split-text">
@@ -67,7 +70,7 @@
   <aside class="notes">Let the quote land. Don't explain RSA yet; that's Act III.</aside>
 </section>
 
-<section class="slide" data-id="hook" data-act="Cold open">
+<section class="slide" data-id="hook" data-title="The hook question" data-act="Cold open">
   <div class="center">
     <p class="statement">Our cybersecurity rests on <span class="c-cyan">math problems nobody has solved.</span></p>
     <p class="statement big-q" data-step="1" data-anim="pop">What happens if <span class="c-mag glow">AI</span> solves them tomorrow?</p>
@@ -128,7 +131,7 @@
   <aside class="notes">Keep it to one sentence: RH is about how the primes are distributed. Primes are the raw material of RSA, which we'll see in Act III.</aside>
 </section>
 
-<section class="slide" data-id="rhclaim" data-act="Act I · AI is doing math now">
+<section class="slide" data-id="rhclaim" data-title="The Riemann claim" data-act="Act I · AI is doing math now">
   <div class="center">
     <div class="kicker">November 20, 2026</div>
     <div class="counter-big"><span class="count">0</span></div>
@@ -155,7 +158,7 @@
   </div>
 </section>
 
-<section class="slide" data-id="statement" data-act="Act II · The alarm bells">
+<section class="slide" data-id="statement" data-title="Dec 2 joint statement" data-act="Act II · The alarm bells">
   <div class="kicker">December 2, 2026 · Joint statement</div>
   <div class="agencies"><span>ONCD</span><span>NSA</span><span>CISA</span></div>
   <ul class="bullets big">
@@ -180,7 +183,7 @@
   <aside class="notes">Press 1: old ~2035 target. Press 2: EO 14412 moves it to 2030 (key exchange) and 2031 (signatures). Press 3: December's acceleration. The EO is from June, not this week.</aside>
 </section>
 
-<section class="slide" data-id="wall" data-act="Act II · The alarm bells">
+<section class="slide" data-id="wall" data-title="Wall of posts" data-act="Act II · The alarm bells">
   <div class="wall">
     <img src="../images/Anthropic.png" alt="Anthropic: joint statement on transition to post-quantum cryptography">
     <img src="../images/Elon%20Musk.png" alt="Elon Musk: Very important to upgrade your cryptography">
@@ -276,7 +279,7 @@
   <aside class="notes">Once you have p and q, everything else is high-school arithmetic.</aside>
 </section>
 
-<section class="slide" data-id="bigkey" data-act="Act III · The lock: RSA">
+<section class="slide" data-id="bigkey" data-title="A real RSA-2048 key" data-act="Act III · The lock: RSA">
   <div class="kicker">A real RSA-2048 public modulus (generated for this talk)</div>
   <div class="digits mono"></div>
   <p class="digit-count"><span class="dc">0</span> digits</p>
@@ -326,7 +329,7 @@
   <aside class="notes">Optional extra example: subset sum. "Do some of these 100 numbers add to exactly 10,000?" Hard to find, instant to check.</aside>
 </section>
 
-<section class="slide" data-id="pnp" data-act="Act IV · P vs NP">
+<section class="slide" data-id="pnp" data-title="What are P and NP?" data-act="Act IV · P vs NP">
   <div class="duo">
     <div class="card tall">
       <div class="class-name c-green">P</div>
@@ -569,7 +572,7 @@
   <aside class="notes">ML-KEM is the one that's already in your browser. The others are signatures or backups built on different math.</aside>
 </section>
 
-<section class="slide" data-id="lattice" data-act="Act VI · Quantum → PQC">
+<section class="slide" data-id="lattice" data-title="Lattices: the new hard problem" data-act="Act VI · Quantum → PQC">
   <canvas class="lat-canvas" width="1420" height="700"></canvas>
   <div class="lat-caption">
     <span class="cap cap0">Find the lattice point closest to <b class="c-mag">✚</b></span>
@@ -594,7 +597,7 @@
 
 <!-- ═════════════════════════ CLOSE ═════════════════════════ -->
 
-<section class="slide" data-id="today" data-act="Close">
+<section class="slide" data-id="today" data-title="Already in your pocket" data-act="Close">
   <div class="duo">
     <div class="card tall">
       <div class="kicker c-green">Already in your pocket</div>
@@ -619,7 +622,7 @@
   <aside class="notes">Updates are how PQC reaches ordinary users. For organizations: crypto inventory first.</aside>
 </section>
 
-<section class="slide" data-id="closing" data-act="Close">
+<section class="slide" data-id="closing" data-title="Closing line" data-act="Close">
   <div class="center">
     <svg class="lock lock-new" viewBox="0 0 200 240" width="200" aria-hidden="true">
       <defs><clipPath id="bodyClip"><rect x="25" y="105" width="150" height="125" rx="20"/></clipPath></defs>
@@ -633,7 +636,7 @@
   <aside class="notes">Closing line. Let it sit, then go to Q&amp;A.</aside>
 </section>
 
-<section class="slide" data-id="thanks" data-act="">
+<section class="slide" data-id="thanks" data-title="Thank you & sources" data-act="">
   <div class="center">
     <h1 class="mega small">Thank you</h1>
     <p class="subtitle">Questions?</p>
