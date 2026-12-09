@@ -512,6 +512,38 @@ SLIDES.futures = {
   },
 };
 
+// Severity ladder: each click reveals a worse discovery; meter, glow and shake escalate.
+SLIDES.ladder = {
+  levels: [
+    { label: 'LOW', color: '#3dffa2', glow: 0 },
+    { label: 'MODERATE', color: '#ffc542', glow: 0.12 },
+    { label: 'HIGH', color: '#ff8a3d', glow: 0.3 },
+    { label: 'SEVERE', color: '#ff4d5e', glow: 0.65 },
+  ],
+  enter(el) {
+    $('.threat-lvl', el).textContent = '—';
+    gsap.set($('.threat-lvl', el), { color: '#8891b6' });
+    gsap.set($('.threat-bar i', el), { width: '0%' });
+    gsap.set($('.lad-vignette', el), { opacity: 0 });
+    gsap.from($('.threat', el), { autoAlpha: 0, y: -20, duration: 0.6, delay: 0.3 });
+  },
+  step(n, el) {
+    const lv = this.levels[n - 1];
+    const row = $(`.lad-row.l${n}`, el);
+    const lvl = $('.threat-lvl', el);
+    lvl.textContent = lv.label;
+    gsap.fromTo(lvl, { scale: 1.6 }, { scale: 1, color: lv.color, duration: 0.5, ease: 'back.out(3)' });
+    gsap.to($('.threat-bar i', el), { width: `${n * 25}%`, backgroundColor: lv.color, boxShadow: `0 0 ${n * 8}px ${lv.color}`, duration: 0.6, ease: 'power3.out' });
+    gsap.to($('.lad-vignette', el), { opacity: lv.glow, duration: 0.8 });
+    gsap.fromTo($$('.pips i', row).slice(0, n), { scaleY: 0 }, { scaleY: 1, stagger: 0.08, duration: 0.3, delay: 0.3, transformOrigin: 'bottom' });
+    if (n === 4) {
+      gsap.fromTo($('.ladder', el), { x: -14 }, { x: 0, duration: 0.8, ease: 'elastic.out(1, 0.2)', delay: 0.15 });
+      gsap.to(row, { boxShadow: '0 0 60px rgba(255,77,94,.6)', repeat: -1, yoyo: true, duration: 0.8, ease: 'sine.inOut', delay: 0.8 });
+      gsap.to($('.lad-vignette', el), { opacity: 0.4, repeat: -1, yoyo: true, duration: 1.2, ease: 'sine.inOut', delay: 0.8 });
+    }
+  },
+};
+
 /* ───────────────────────── Act VI ───────────────────────── */
 
 SLIDES.shor = {

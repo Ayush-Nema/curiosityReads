@@ -485,6 +485,24 @@
   <aside class="notes">"Crypto becomes stale" only if a practical algorithm arrives with the proof.</aside>
 </section>
 
+<section class="slide" data-id="ladder" data-act="Act V · If AI settles P vs NP">
+  <div class="lad-vignette"></div>
+  <h2 class="title">How bad could it get? Four possible discoveries</h2>
+  <div class="threat">
+    <span>Threat level</span>
+    <b class="threat-lvl">—</b>
+    <div class="threat-bar"><i></i></div>
+  </div>
+  <div class="ladder">
+    <div class="lad-row th"><span>Discovery</span><span>Consequences</span><span>Severity</span></div>
+    <div class="lad-row l1" data-step="1" data-anim="left"><span>Proof of <b>P ≠ NP</b></span><span>Major theoretical breakthrough, but no guarantee that existing encryption is secure</span><span class="pips"><i></i><i></i><i></i><i></i></span></div>
+    <div class="lad-row l2" data-step="2" data-anim="left"><span>Proof of <b>P = NP</b> without a practical algorithm</span><span>Fundamental theoretical disruption, not necessarily an immediate cybersecurity crisis</span><span class="pips"><i></i><i></i><i></i><i></i></span></div>
+    <div class="lad-row l3" data-step="3" data-anim="left"><span>Practical classical <b>factorization</b> algorithm</span><span>RSA compromised, but ECC and PQC not necessarily affected</span><span class="pips"><i></i><i></i><i></i><i></i></span></div>
+    <div class="lad-row l4" data-step="4" data-anim="pop"><span>Practical, broadly applicable <b>polynomial-time NP solver</b></span><span>Potentially devastating consequences for most computational cryptography, <b>including PQC</b></span><span class="pips"><i></i><i></i><i></i><i></i></span></div>
+  </div>
+  <aside class="notes">Click through slowly; each step is worse than the last. Row 1: even the "good" outcome doesn't certify any specific cipher. Row 2: a proof without an algorithm changes textbooks, not your bank. Row 3: a factoring breakthrough hits RSA only. ECC rests on a different problem, and PQC on others again. Row 4 is the nightmare: a general, fast NP solver breaks everything built on computational hardness, PQC included.</aside>
+</section>
+
 <section class="slide" data-id="threeq" data-act="Act V · If AI settles P vs NP">
   <h2 class="title">Three questions, three different impacts</h2>
   <div class="tbl">

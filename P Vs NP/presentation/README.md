@@ -30,9 +30,9 @@ Open `index.html` in Chrome (or Edge, Safari or Firefox). That's it.
 
 ## Appendix (Q&A backup)
 
-Slides 40–48 come after "Thank you" and aren't part of the timed talk.
+Slides 41–49 come after "Thank you" and aren't part of the timed talk.
 
-- **Index (slide 40):** press `→` after "Thank you" to reach it. Each card is a question; click one to jump straight to its answer.
+- **Index (slide 41):** press `→` after "Thank you" to reach it. Each card is a question; click one to jump straight to its answer.
 - **Getting back:** "↩ Appendix" (top-right of every appendix slide) returns to the index.
 - **Your own jump links:** add `data-goto="<slide data-id>"` to any button.
 

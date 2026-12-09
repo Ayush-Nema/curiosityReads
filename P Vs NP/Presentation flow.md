@@ -3,7 +3,7 @@
 > **Thesis:** AI is cracking math's hardest problems. Our digital security rests on one of them *staying unsolved*.
 
 - **Audience:** mixed technical. Lead with intuition first, then one light equation.
-- **Duration:** ~33 min talk + Q&A (fits the 25–35 min slot)
+- **Duration:** ~34 min talk + Q&A (fits the 25–35 min slot)
 - **Format:** animated HTML deck (GSAP), built later in `presentation/`
 - **Through-line:** **AI → hard math → the lock → why it holds → what if AI breaks it → how we rebuild**
 
@@ -18,10 +18,10 @@
 | 2   | The alarm bells (Dec 2–3, 2026)            | 3   | Why are governments and CEOs suddenly urgent?                  | Wall of X posts                    |
 | 3   | The lock: RSA                              | 6   | What math actually protects us today?                          | Day-in-your-life timeline, toy RSA, RSA-2048 scroll |
 | 4   | Why the lock holds: P vs NP                | 7   | Why is that math hard, and could it stop being hard?          | Complexity slider, Euler diagram   |
-| 5   | If AI settles P vs NP                      | 4   | What happens in each outcome? Which fields are hit first?      | Two futures + morning-after replay |
+| 5   | If AI settles P vs NP                      | 5   | What happens in each outcome? Which fields are hit first?      | Two futures + morning-after replay |
 | 6   | The other road + rebuilding (Quantum → PQC) | 5   | Is there a different threat, and what's the fix?               | 2ˣ mod 15 cycle, shelf-life slider, lattice zoom |
 | 7   | Close                                      | 2   | What does this mean for me on Monday?                          | Callback to the padlock            |
-|     | **Total**                                  | **33** |                                                             |                                    |
+|     | **Total**                                  | **34** |                                                             |                                    |
 
 ---
 
@@ -213,7 +213,16 @@
    - A proof could be **non-constructive**: it proves an algorithm exists without giving it to us.
    - It could be **polynomial but useless**: n¹⁰⁰ is technically "fast" but slower than the age of the universe.
    - So "crypto becomes stale" depends on whether a *practical* algorithm comes with the proof.
-4. **Pay off the Act 1 seed. Three questions, three different impacts:**
+4. **Severity ladder (interactive):** four possible discoveries, revealed one per click. Each is worse than the last; a threat meter climbs LOW → MODERATE → HIGH → SEVERE, a red glow rises, and the last row shakes:
+
+   | Discovery | Consequences |
+   |---|---|
+   | Proof of P ≠ NP | Major theoretical breakthrough, but no guarantee that existing encryption is secure |
+   | Proof of P = NP without a practical algorithm | Fundamental theoretical disruption, not necessarily an immediate cybersecurity crisis |
+   | Practical classical factorization algorithm | RSA compromised, but ECC and PQC not necessarily affected |
+   | Practical, broadly applicable polynomial-time NP solver | Potentially devastating consequences for most computational cryptography, including PQC |
+
+5. **Pay off the Act 1 seed. Three questions, three different impacts:**
 
    | Question | What it's about | If solved, does RSA break? |
    |---|---|---|
@@ -326,7 +335,7 @@
 
 ---
 
-## Appendix (Q&A backup, slides 40–48)
+## Appendix (Q&A backup, slides 41–49)
 
 These come after "Thank you". An index slide links to each one, and "↩ Appendix" returns to the index.
 
