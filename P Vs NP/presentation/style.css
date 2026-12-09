@@ -68,29 +68,55 @@ body::before {                      /* act-colored ambient glow */
 }
 .notes { display: none; }
 
-/* Slide index: nearly invisible ☰ in the bottom-left corner, drawer slides up from the bottom */
+/* Slide index: faint tab on the right edge; sidebar slides in from the right */
 #index-toggle {
-  position: fixed; left: 10px; bottom: 10px; z-index: 12; width: 34px; height: 34px; border-radius: 10px;
-  font-size: 18px; line-height: 1; color: var(--ink); background: transparent; border: 1px solid transparent;
-  opacity: .15; cursor: pointer; transition: opacity .2s, background .2s, border-color .2s;
+  position: fixed; right: 0; top: 50%; z-index: 10; transform: translateY(-50%);
+  width: 24px; height: 76px; display: grid; place-items: center; padding: 0; cursor: pointer;
+  font-size: 14px; color: var(--ink); background: rgba(10,12,26,.6);
+  border: 1px solid var(--line); border-right: 0; border-radius: 12px 0 0 12px;
+  opacity: .12; transition: opacity .2s;
 }
-#index-toggle:hover, #index-toggle.on { opacity: 1; background: rgba(10,12,26,.9); border-color: var(--line); }
+#index-toggle:hover, #index-toggle.on { opacity: 1; }
 #index-panel {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 11; max-height: 62vh; overflow-y: auto;
-  padding: 22px 26px 56px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px 26px;
-  background: rgba(6, 8, 18, .96); border-top: 1px solid var(--line); backdrop-filter: blur(10px);
-  box-shadow: 0 -20px 60px rgba(0,0,0,.6); animation: ix-up .25s ease-out;
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 11; width: 340px; display: flex; flex-direction: column;
+  background: rgba(6,8,18,.96); border-left: 1px solid var(--line); backdrop-filter: blur(12px);
+  box-shadow: -20px 0 60px rgba(0,0,0,.6);
+  transform: translateX(100%); visibility: hidden;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), visibility .3s;
 }
-#index-panel[hidden] { display: none; }  /* needed: display:grid above would override the hidden attribute */
-@keyframes ix-up { from { transform: translateY(30px); opacity: 0; } }
-.ix-group h5 { margin: 0 0 8px; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
-.ix-group button {
-  display: flex; gap: 10px; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; text-align: left; cursor: pointer;
-  font: 14px/1.3 var(--sans); color: #c9d0f5; background: none;
+#index-panel.open { transform: none; visibility: visible; }
+.ix-head { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 20px 12px; }
+.ix-head b { font-size: 18px; }
+.ix-count { font: 12px var(--mono); color: var(--dim); }
+.ix-search {
+  margin: 0 16px 10px; padding: 10px 12px; border-radius: 10px; outline: none;
+  font: 14px var(--sans); color: var(--ink); background: rgba(255,255,255,.05); border: 1px solid var(--line);
 }
-.ix-group button em { flex: none; width: 22px; font: 12px/1.5 var(--mono); font-style: normal; color: var(--dim); }
-.ix-group button:hover { background: rgba(255,255,255,.06); color: var(--ink); }
-.ix-group button.current { background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--ink); box-shadow: inset 3px 0 0 var(--c); }
+.ix-search:focus { border-color: var(--glow); }
+.ix-list { flex: 1; overflow-y: auto; padding: 4px 10px 12px; }
+.ix-list [hidden] { display: none !important; }
+.ix-act {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 8px; border: 0; border-radius: 8px;
+  text-align: left; cursor: pointer; font: 600 13px var(--sans); color: var(--ink); background: none;
+}
+.ix-act:hover { background: rgba(255,255,255,.05); }
+.ix-act i { display: inline-block; font-style: normal; color: var(--c); transition: transform .2s; }
+.ix-group:not(.collapsed) .ix-act i { transform: rotate(90deg); }
+.ix-act b { font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.ix-act span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ix-act em { font: 11px var(--mono); font-style: normal; color: var(--dim); }
+.ix-group:has(.current) > .ix-act span::after { content: " ●"; font-size: 9px; color: var(--c); }
+.ix-group.collapsed .ix-items { display: none; }
+.ix-items { margin-left: 12px; padding: 2px 0 8px 12px; border-left: 1px solid color-mix(in srgb, var(--c) 35%, transparent); }
+.ix-items button {
+  display: flex; gap: 10px; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px;
+  text-align: left; cursor: pointer; font: 13.5px/1.3 var(--sans); color: #c9d0f5; background: none;
+}
+.ix-items button em { flex: none; width: 22px; font: 11px/1.6 var(--mono); font-style: normal; color: var(--dim); }
+.ix-items button:hover { background: rgba(255,255,255,.06); color: var(--ink); }
+.ix-items button.current { color: var(--ink); background: color-mix(in srgb, var(--c) 20%, transparent); box-shadow: inset 3px 0 0 var(--c); }
+.ix-foot { padding: 10px 16px 14px; font: 11px var(--mono); color: var(--dim); border-top: 1px solid var(--line); }
+.ix-foot kbd { font: inherit; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--ink); }
 
 /* ───────────────────────── Typography ───────────────────────── */
 h1, h2, h3, h4, p { margin: 0; }

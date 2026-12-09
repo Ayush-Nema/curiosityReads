@@ -16,7 +16,7 @@ Open `index.html` in Chrome (or Edge, Safari or Firefox). That's it.
 | `→` `Space` `PageDown` `Enter` | Next step / next slide |
 | `←` `PageUp` | Restart current slide (press again for the previous slide) |
 | `S` | Toggle speaker notes |
-| `I` | Slide index. Or hover the faint ☰ in the bottom-left corner: it opens on hover and closes when the mouse leaves |
+| `I` | Slide index with the search box focused: type a title, act or number, then `Enter`. Or hover the faint tab on the right edge; it hides when the mouse leaves |
 | `F` | Fullscreen |
 | `Home` / `End` | First / last slide |
 

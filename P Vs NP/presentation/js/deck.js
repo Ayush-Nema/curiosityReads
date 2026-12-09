@@ -91,7 +91,9 @@
     indexPanel.querySelectorAll('[data-i]').forEach((b) => b.classList.toggle('current', +b.dataset.i === cur));
   }
 
-  // ── Slide index: a drawer listing every slide, grouped by act ──
+  // ── Slide index: right-side sidebar, acts as collapsible groups, with search ──
+  const ixList = indexPanel.querySelector('.ix-list');
+  const ixSearch = indexPanel.querySelector('.ix-search');
   const titleOf = (s) => s.dataset.title
     || (s.querySelector('h2, h1')?.textContent || s.dataset.id).replace(/\s+/g, ' ').trim();
 
@@ -102,35 +104,84 @@
       if (!groups.length || groups.at(-1).act !== act) groups.push({ act, items: [] });
       groups.at(-1).items.push(i);
     });
-    indexPanel.innerHTML = groups.map((g) => {
+    ixList.innerHTML = groups.map((g) => {
+      const [tag, name] = g.act.includes(' · ') ? g.act.split(' · ') : ['', g.act];
       const color = GLOW[g.act.split(' · ')[0]] || '--dim';
-      return `<div class="ix-group" style="--c: var(${color})"><h5>${g.act}</h5>${
-        g.items.map((i) => `<button data-i="${i}"><em>${i + 1}</em>${titleOf(slides[i])}</button>`).join('')}</div>`;
+      return `<section class="ix-group collapsed" style="--c: var(${color})">
+        <button class="ix-act"><i>▸</i>${tag ? `<b>${tag}</b>` : ''}<span>${name}</span><em>${g.items.length}</em></button>
+        <div class="ix-items">${g.items.map((i) => `<button data-i="${i}"><em>${i + 1}</em><span>${titleOf(slides[i])}</span></button>`).join('')}</div>
+      </section>`;
     }).join('');
+    indexPanel.querySelector('.ix-count').textContent = `${slides.length} slides`;
   }
 
-  function toggleIndex(open = indexPanel.hidden) {
-    indexPanel.hidden = !open;
+  // Open only the act that holds the current slide.
+  function focusCurrentGroup() {
+    ixList.querySelectorAll('.ix-group').forEach((g) => g.classList.toggle('collapsed', !g.querySelector('.current')));
+    ixList.querySelector('.current')?.scrollIntoView({ block: 'center' });
+  }
+
+  // Search by title, slide number or act name; matches show across all acts.
+  function filterIndex() {
+    const q = ixSearch.value.trim().toLowerCase();
+    ixList.querySelectorAll('.ix-group').forEach((g) => {
+      const actHit = q && g.querySelector('.ix-act').textContent.toLowerCase().includes(q);
+      let any = false;
+      g.querySelectorAll('[data-i]').forEach((b) => {
+        const hit = !q || actHit || b.textContent.toLowerCase().includes(q);
+        b.hidden = !hit;
+        any = any || hit;
+      });
+      g.hidden = !any;
+      if (q) g.classList.remove('collapsed');
+    });
+    if (!q) focusCurrentGroup();
+  }
+
+  const isOpen = () => indexPanel.classList.contains('open');
+  function toggleIndex(open = !isOpen(), withSearch = false) {
+    indexPanel.classList.toggle('open', open);
     indexToggle.classList.toggle('on', open);
-    if (open) indexPanel.querySelector('.current')?.scrollIntoView({ block: 'nearest' });
+    if (open) {
+      ixSearch.value = '';
+      filterIndex();
+      if (withSearch) setTimeout(() => ixSearch.focus(), 60);
+    } else {
+      ixSearch.blur();
+    }
   }
+  const jumpTo = (i) => { show(i); toggleIndex(false); };
 
-  // Hover ☰ to open; leaving both the icon and the drawer closes it after a short grace period.
+  // Hover the edge tab to open; leaving the tab and sidebar closes it (unless you're typing a search).
   let hideTimer = null;
   const cancelHide = () => clearTimeout(hideTimer);
-  const scheduleHide = () => { cancelHide(); hideTimer = setTimeout(() => toggleIndex(false), 300); };
-  indexToggle.addEventListener('mouseenter', () => { cancelHide(); toggleIndex(true); });
+  const scheduleHide = () => {
+    cancelHide();
+    hideTimer = setTimeout(() => { if (document.activeElement !== ixSearch) toggleIndex(false); }, 350);
+  };
+  indexToggle.addEventListener('mouseenter', () => { cancelHide(); if (!isOpen()) toggleIndex(true); });
   indexToggle.addEventListener('mouseleave', scheduleHide);
   indexPanel.addEventListener('mouseenter', cancelHide);
   indexPanel.addEventListener('mouseleave', scheduleHide);
-
   indexToggle.addEventListener('click', () => { toggleIndex(true); indexToggle.blur(); }); // touch screens
+
   indexPanel.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-i]');
-    if (b) { show(+b.dataset.i); toggleIndex(false); }
+    const item = e.target.closest('[data-i]');
+    if (item) return jumpTo(+item.dataset.i);
+    const head = e.target.closest('.ix-act');
+    if (head) { head.parentElement.classList.toggle('collapsed'); head.blur(); }
+  });
+  ixSearch.addEventListener('input', filterIndex);
+  ixSearch.addEventListener('keydown', (e) => {
+    e.stopPropagation();                                   // don't let typing drive the slides
+    if (e.key === 'Escape') toggleIndex(false);
+    if (e.key === 'Enter') {
+      const first = ixList.querySelector('.ix-group:not([hidden]) [data-i]:not([hidden])');
+      if (first) jumpTo(+first.dataset.i);
+    }
   });
   document.addEventListener('click', (e) => {             // click outside closes it
-    if (!indexPanel.hidden && !indexPanel.contains(e.target) && e.target !== indexToggle) toggleIndex(false);
+    if (isOpen() && !indexPanel.contains(e.target) && !indexToggle.contains(e.target)) toggleIndex(false);
   });
 
   function fit() {
@@ -149,7 +200,7 @@
     else if (k === 'Home') show(0);
     else if (k === 'End') show(slides.length - 1);
     else if (k === 's' || k === 'S') notes.hidden = !notes.hidden;
-    else if (k === 'i' || k === 'I') toggleIndex();
+    else if (k === 'i' || k === 'I') toggleIndex(undefined, true);
     else if (k === 'Escape') toggleIndex(false);
     else if (k === 'f' || k === 'F') {
       document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();

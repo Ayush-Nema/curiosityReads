@@ -16,7 +16,12 @@
 <div id="progress"><div id="progress-bar"></div></div>
 <div id="notes-panel" hidden></div>
 <button id="index-toggle" title="Slide index (I)" aria-label="Open slide index">☰</button>
-<nav id="index-panel" hidden></nav>
+<nav id="index-panel" aria-label="Slide index">
+  <div class="ix-head"><b>Slide index</b><span class="ix-count"></span></div>
+  <input class="ix-search" type="search" placeholder="Search a title, act or number…" autocomplete="off">
+  <div class="ix-list"></div>
+  <div class="ix-foot"><kbd>I</kbd> open · <kbd>Esc</kbd> close · <kbd>↵</kbd> jump to first match</div>
+</nav>
 
 <!--
   HOW SLIDES WORK (see README.md)
